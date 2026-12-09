@@ -1,0 +1,280 @@
+{
+  "settings": {
+    "max_age_hours": 48,
+    "request_timeout_sec": 15,
+    "max_items_per_source": 18,
+    "min_importance": 7
+  },
+  "sources": [
+    {
+      "id": "fed_press",
+      "name": "Federal Reserve",
+      "category": "finance",
+      "region_hint": "美国",
+      "type": "rss",
+      "max_age_hours": 168,
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml"
+    },
+    {
+      "id": "ecb_press",
+      "name": "European Central Bank",
+      "category": "finance",
+      "region_hint": "欧洲",
+      "type": "rss",
+      "max_age_hours": 168,
+      "url": "https://www.ecb.europa.eu/rss/press.html"
+    },
+    {
+      "id": "wsj_markets",
+      "name": "WSJ Markets",
+      "category": "finance",
+      "region_hint": "美国",
+      "type": "rss",
+      "url": "https://feeds.a.dj.com/rss/RSSMarketsMain.xml"
+    },
+    {
+      "id": "wsj_us_business",
+      "name": "WSJ US Business",
+      "category": "finance",
+      "region_hint": "美国",
+      "type": "rss",
+      "url": "https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml"
+    },
+    {
+      "id": "marketwatch_top",
+      "name": "MarketWatch",
+      "category": "finance",
+      "region_hint": "美国",
+      "type": "rss",
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+    },
+    {
+      "id": "ft_markets",
+      "name": "Financial Times Markets",
+      "category": "finance",
+      "region_hint": "欧洲",
+      "type": "rss",
+      "url": "https://www.ft.com/markets?format=rss"
+    },
+    {
+      "id": "economist_finance",
+      "name": "The Economist Finance",
+      "category": "finance",
+      "region_hint": "欧洲",
+      "type": "rss",
+      "max_age_hours": 120,
+      "url": "https://www.economist.com/finance-and-economics/rss.xml"
+    },
+    {
+      "id": "bbc_business",
+      "name": "BBC Business",
+      "category": "finance",
+      "region_hint": "欧洲",
+      "type": "rss",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml"
+    },
+    {
+      "id": "eastmoney_global",
+      "name": "东方财富·要闻",
+      "category": "finance",
+      "region_hint": "中国",
+      "type": "eastmoney_api",
+      "url": "https://np-listapi.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=102&sortEnd=&pageSize=25&req_trace=1"
+    },
+    {
+      "id": "eastmoney_astock",
+      "name": "东方财富·A股",
+      "category": "finance",
+      "region_hint": "中国",
+      "type": "eastmoney_api",
+      "url": "https://np-listapi.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=103&sortEnd=&pageSize=25&req_trace=1"
+    },
+    {
+      "id": "scmp_economy",
+      "name": "SCMP China Economy",
+      "category": "finance",
+      "region_hint": "中国",
+      "type": "rss",
+      "url": "https://www.scmp.com/rss/92/feed"
+    },
+    {
+      "id": "wsj_world",
+      "name": "WSJ World",
+      "category": "politics",
+      "region_hint": "美国",
+      "type": "rss",
+      "url": "https://feeds.a.dj.com/rss/RSSWorldNews.xml"
+    },
+    {
+      "id": "bbc_world",
+      "name": "BBC World",
+      "category": "politics",
+      "region_hint": "全球",
+      "type": "rss",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian World",
+      "category": "politics",
+      "region_hint": "欧洲",
+      "type": "rss",
+      "url": "https://www.theguardian.com/world/rss"
+    },
+    {
+      "id": "politico_eu",
+      "name": "POLITICO Europe",
+      "category": "politics",
+      "region_hint": "欧洲",
+      "type": "rss",
+      "url": "https://www.politico.eu/feed/"
+    },
+    {
+      "id": "aljazeera_all",
+      "name": "Al Jazeera",
+      "category": "politics",
+      "region_hint": "全球",
+      "type": "rss",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml"
+    },
+    {
+      "id": "scmp_china",
+      "name": "SCMP China",
+      "category": "politics",
+      "region_hint": "中国",
+      "type": "rss",
+      "url": "https://www.scmp.com/rss/4/feed"
+    },
+    {
+      "id": "hackernews_top",
+      "name": "Hacker News",
+      "category": "tech",
+      "region_hint": "全球",
+      "type": "hn_api",
+      "url": "https://hacker-news.firebaseio.com/v0/topstories.json"
+    },
+    {
+      "id": "ieee_spectrum",
+      "name": "IEEE Spectrum",
+      "category": "tech",
+      "region_hint": "全球",
+      "type": "rss",
+      "url": "https://spectrum.ieee.org/feeds/feed.rss"
+    },
+    {
+      "id": "mit_tech_review",
+      "name": "MIT Technology Review",
+      "category": "tech",
+      "region_hint": "全球",
+      "type": "rss",
+      "url": "https://www.technologyreview.com/feed/"
+    },
+    {
+      "id": "semiengineering",
+      "name": "Semiconductor Engineering",
+      "category": "tech",
+      "region_hint": "全球",
+      "type": "rss",
+      "url": "https://semiengineering.com/feed/"
+    },
+    {
+      "id": "arstechnica_tech",
+      "name": "Ars Technica",
+      "category": "tech",
+      "region_hint": "美国",
+      "type": "rss",
+      "url": "https://feeds.arstechnica.com/arstechnica/technology-lab"
+    },
+    {
+      "id": "canary_media",
+      "name": "Canary Media (Energy)",
+      "category": "tech",
+      "region_hint": "全球",
+      "type": "rss",
+      "url": "https://www.canarymedia.com/rss.rss"
+    },
+    {
+      "id": "sciencedaily_materials",
+      "name": "ScienceDaily Materials",
+      "category": "tech",
+      "region_hint": "全球",
+      "type": "rss",
+      "url": "https://www.sciencedaily.com/rss/matter_energy/materials_science.xml"
+    },
+    {
+      "id": "sciencedaily_energy",
+      "name": "ScienceDaily Energy",
+      "category": "tech",
+      "region_hint": "全球",
+      "type": "rss",
+      "url": "https://www.sciencedaily.com/rss/matter_energy/energy_technology.xml"
+    },
+    {
+      "id": "36kr_newsflash",
+      "name": "36氪·快讯",
+      "category": "tech",
+      "region_hint": "中国",
+      "type": "rss",
+      "url": "https://36kr.com/feed-newsflash"
+    },
+    {
+      "id": "hf_daily_papers",
+      "name": "Hugging Face Daily Papers",
+      "category": "papers",
+      "region_hint": "全球",
+      "type": "hf_papers_api",
+      "url": "https://huggingface.co/api/daily_papers"
+    },
+    {
+      "id": "nature_main",
+      "name": "Nature",
+      "category": "papers",
+      "region_hint": "全球",
+      "type": "rss",
+      "url": "https://www.nature.com/nature.rss"
+    },
+    {
+      "id": "nature_electronics",
+      "name": "Nature Electronics",
+      "category": "papers",
+      "region_hint": "全球",
+      "type": "rss",
+      "max_age_hours": 336,
+      "url": "https://www.nature.com/natelectron.rss"
+    },
+    {
+      "id": "nature_materials",
+      "name": "Nature Materials",
+      "category": "papers",
+      "region_hint": "全球",
+      "type": "rss",
+      "max_age_hours": 336,
+      "url": "https://www.nature.com/nmat.rss"
+    },
+    {
+      "id": "nature_energy",
+      "name": "Nature Energy",
+      "category": "papers",
+      "region_hint": "全球",
+      "type": "rss",
+      "max_age_hours": 336,
+      "url": "https://www.nature.com/nenergy.rss"
+    },
+    {
+      "id": "arxiv_ai_cs",
+      "name": "arXiv AI/CL/AR",
+      "category": "papers",
+      "region_hint": "全球",
+      "type": "arxiv_api",
+      "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL+OR+cat:cs.AR&sortBy=submittedDate&sortOrder=descending&max_results=20"
+    },
+    {
+      "id": "arxiv_semi_mat",
+      "name": "arXiv Materials/Semi/AppPhys",
+      "category": "papers",
+      "region_hint": "全球",
+      "type": "arxiv_api",
+      "url": "https://export.arxiv.org/api/query?search_query=cat:cond-mat.mtrl-sci+OR+cat:cond-mat.mes-hall+OR+cat:physics.app-ph&sortBy=submittedDate&sortOrder=descending&max_results=20"
+    }
+  ]
+}

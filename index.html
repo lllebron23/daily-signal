@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>要闻简报 · Daily Signal</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-title">要闻简报</span>
+        <span class="brand-sub" id="updated-meta">加载中…</span>
+      </div>
+
+      <div class="header-actions">
+        <select id="date-select" class="date-select" aria-label="选择日期"></select>
+        <button id="btn-search" class="icon-btn" title="搜索 (快捷键 /)" aria-label="搜索">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button id="btn-expand-all" class="icon-btn" title="全部展开/收起 (快捷键 e)" aria-label="全部展开或收起">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+        </button>
+        <button id="btn-font" class="icon-btn" title="切换字号" aria-label="切换字号">Aa</button>
+        <button id="btn-theme" class="icon-btn" title="切换明暗主题" aria-label="切换主题">◐</button>
+      </div>
+    </div>
+
+    <div id="search-bar" class="search-bar hidden">
+      <input id="search-input" type="search" placeholder="搜索标题、摘要、标签或来源（按 Esc 关闭）…" autocomplete="off" />
+    </div>
+
+    <nav class="tabs" id="category-tabs" aria-label="板块分类">
+      <button class="tab active" data-cat="top">重磅头条 <span class="count" id="count-top"></span></button>
+      <button class="tab" data-cat="politics">政治 <span class="count" id="count-politics"></span></button>
+      <button class="tab" data-cat="finance">财经·股市 <span class="count" id="count-finance"></span></button>
+      <button class="tab" data-cat="tech">硬核技术 <span class="count" id="count-tech"></span></button>
+      <button class="tab" data-cat="papers">前沿论文 <span class="count" id="count-papers"></span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="preview-banner" class="notice-banner hidden"></div>
+
+    <section class="filter-bar" aria-label="筛选条">
+      <div class="filter-group" id="importance-filters">
+        <button class="chip active" data-min-imp="7">全部 ≥7</button>
+        <button class="chip" data-min-imp="8">重点 ≥8</button>
+        <button class="chip" data-min-imp="9">特大 ≥9</button>
+      </div>
+
+      <div class="filter-group" id="region-filters">
+        <button class="chip active" data-region="all">全部地区</button>
+        <button class="chip" data-region="中国">中国</button>
+        <button class="chip" data-region="美国">美国</button>
+        <button class="chip" data-region="欧洲">欧洲</button>
+        <button class="chip" data-region="全球">全球</button>
+      </div>
+
+      <label class="toggle-read">
+        <input type="checkbox" id="hide-read" />
+        <span>隐藏已读</span>
+      </label>
+    </section>
+
+    <section id="story-list" class="story-list" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span id="footer-stats">Daily Signal · 零广告高信噪比情报流</span>
+      <span class="shortcuts-hint">快捷键：j/k 移动 · Enter 展开 · 1-5 切栏 · / 搜索 · e 全部展开</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

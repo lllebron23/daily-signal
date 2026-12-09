@@ -1,0 +1,393 @@
+(() => {
+  const CAT_LABELS = {
+    politics: "政治",
+    finance: "财经·股市",
+    tech: "硬核技术",
+    papers: "前沿论文",
+  };
+
+  const state = {
+    dates: [],
+    currentDate: null,
+    data: null,
+    category: "top",
+    minImportance: 7,
+    region: "all",
+    hideRead: false,
+    search: "",
+    expandAll: false,
+    expandedIds: new Set(),
+    readIds: new Set(JSON.parse(localStorage.getItem("ds_read_ids") || "[]")),
+    focusedIndex: -1,
+    fontStep: Number(localStorage.getItem("ds_font_step") || "1"),
+  };
+
+  const els = {
+    updatedMeta: document.getElementById("updated-meta"),
+    dateSelect: document.getElementById("date-select"),
+    btnSearch: document.getElementById("btn-search"),
+    btnExpandAll: document.getElementById("btn-expand-all"),
+    btnFont: document.getElementById("btn-font"),
+    btnTheme: document.getElementById("btn-theme"),
+    searchBar: document.getElementById("search-bar"),
+    searchInput: document.getElementById("search-input"),
+    categoryTabs: document.getElementById("category-tabs"),
+    previewBanner: document.getElementById("preview-banner"),
+    importanceFilters: document.getElementById("importance-filters"),
+    regionFilters: document.getElementById("region-filters"),
+    hideRead: document.getElementById("hide-read"),
+    storyList: document.getElementById("story-list"),
+    footerStats: document.getElementById("footer-stats"),
+  };
+
+  function initTheme() {
+    const saved = localStorage.getItem("ds_theme");
+    const preferDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const theme = saved || (preferDark ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  }
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("ds_theme", next);
+  }
+
+  function applyFontScale() {
+    const scales = [0.94, 1, 1.08];
+    const scale = scales[state.fontStep % scales.length];
+    document.documentElement.style.setProperty("--font-scale", String(scale));
+    localStorage.setItem("ds_font_step", String(state.fontStep % scales.length));
+  }
+
+  function saveReadIds() {
+    const trimmed = Array.from(state.readIds).slice(-600);
+    state.readIds = new Set(trimmed);
+    localStorage.setItem("ds_read_ids", JSON.stringify(trimmed));
+  }
+
+  function itemKey(item) {
+    const firstUrl = item.sources && item.sources[0] ? item.sources[0].url : item.id;
+    return `${state.currentDate || "latest"}::${firstUrl}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatRelativeTime(iso) {
+    if (!iso) return "";
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return "";
+    const diffMin = Math.round((Date.now() - dt.getTime()) / 60000);
+    if (diffMin < 0) return "";
+    if (diffMin < 60) return `${diffMin}分钟前`;
+    const diffH = Math.round(diffMin / 60);
+    if (diffH < 48) return `${diffH}小时前`;
+    return `${Math.round(diffH / 24)}天前`;
+  }
+
+  function getFilteredItems() {
+    if (!state.data || !Array.isArray(state.data.items)) return [];
+    const q = state.search.trim().toLowerCase();
+
+    let list = state.data.items.filter((item) => {
+      if (state.category !== "top" && item.category !== state.category) return false;
+      if ((item.importance || 0) < state.minImportance) return false;
+      if (state.region !== "all") {
+        const r = item.region || "";
+        if (!r.includes(state.region)) return false;
+      }
+      if (state.hideRead && state.readIds.has(itemKey(item))) return false;
+      if (q) {
+        const hay = [
+          item.title,
+          item.summary,
+          item.why_it_matters,
+          item.topic,
+          item.region,
+          ...(item.sources || []).map((s) => s.name),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => (b.importance || 0) - (a.importance || 0));
+    return list;
+  }
+
+  function updateTabCounts() {
+    const items = (state.data && state.data.items) || [];
+    const counts = { top: items.length, politics: 0, finance: 0, tech: 0, papers: 0 };
+    for (const it of items) {
+      if (counts[it.category] !== undefined) counts[it.category] += 1;
+    }
+    for (const [k, v] of Object.entries(counts)) {
+      const el = document.getElementById(`count-${k}`);
+      if (el) el.textContent = v > 0 ? String(v) : "";
+    }
+  }
+
+  function renderStories() {
+    const items = getFilteredItems();
+    state.focusedIndex = -1;
+
+    if (!items.length) {
+      els.storyList.innerHTML = `<div class="empty-state">当前筛选条件下暂无条目，可以放宽重要度或地区筛选。</div>`;
+      return;
+    }
+
+    els.storyList.innerHTML = items
+      .map((item, idx) => {
+        const key = itemKey(item);
+        const isRead = state.readIds.has(key);
+        const isExpanded = state.expandAll || state.expandedIds.has(key);
+        const imp = Math.min(Math.max(Number(item.importance || 7), 7), 10);
+        const relTime = formatRelativeTime(item.published_at);
+        const showCat = state.category === "top" ? `<span class="meta-cat">${escapeHtml(CAT_LABELS[item.category] || item.category)}</span>` : "";
+
+        const sourcesHtml = (item.sources || [])
+          .map(
+            (s) =>
+              `<a class="source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.name)} ↗</a>`
+          )
+          .join("");
+
+        return `
+          <article class="story ${isRead ? "read" : ""}" data-key="${escapeHtml(key)}" data-idx="${idx}">
+            <div class="story-head" data-action="toggle">
+              <div class="story-main">
+                <div class="story-meta">
+                  <span class="badge-imp imp-${imp}">重要度 ${imp}</span>
+                  <span class="meta-topic">${escapeHtml(item.topic || "")}</span>
+                  <span class="meta-region">${escapeHtml(item.region || "")}</span>
+                  ${showCat}
+                  ${relTime ? `<span class="meta-time">${escapeHtml(relTime)}</span>` : ""}
+                </div>
+                <h2 class="story-title">${escapeHtml(item.title)}</h2>
+              </div>
+              <button class="read-btn" data-action="mark-read" title="${isRead ? "标记为未读" : "标记为已读"}" aria-label="切换已读">✓</button>
+            </div>
+            <div class="story-body ${isExpanded ? "" : "hidden"}">
+              <p class="story-summary">${escapeHtml(item.summary)}</p>
+              ${
+                item.why_it_matters
+                  ? `<div class="story-why"><strong>为何重要：</strong>${escapeHtml(item.why_it_matters)}</div>`
+                  : ""
+              }
+              <div class="story-sources">${sourcesHtml}</div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderHeaderMeta() {
+    if (!state.data) return;
+    const d = state.data;
+    const gen = d.generated_at ? d.generated_at.replace("T", " ").slice(0, 16) : d.date;
+    els.updatedMeta.textContent = `更新于 ${gen}`;
+
+    const stats = d.stats || {};
+    const modeLabel = d.mode === "llm_curated" ? `AI 精筛 (${d.model})` : "原始抓取预览模式（未启用 AI）";
+    els.footerStats.textContent = `${modeLabel} · 原始 ${stats.raw_count || 0} 条 → 精选 ${stats.curated_count || 0} 条 · 活跃信源 ${stats.sources_ok || 0}/${stats.sources_total || 0}`;
+
+    if (d.mode !== "llm_curated") {
+      els.previewBanner.classList.remove("hidden");
+      els.previewBanner.innerHTML =
+        "当前为<strong>未启用 LLM 的原始预览数据</strong>。在项目根目录复制 <code>.env.example</code> 为 <code>.env</code> 填入你的 API Key，运行 <code>python scripts/build.py</code> 即可启用全中文 AI 精筛、去重与影响解读。";
+    } else {
+      els.previewBanner.classList.add("hidden");
+    }
+  }
+
+  async function loadBriefing(dateStr) {
+    state.currentDate = dateStr;
+    const url = dateStr ? `data/${dateStr}.json?t=${Date.now()}` : `data/latest.json?t=${Date.now()}`;
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      state.data = await resp.json();
+      state.expandedIds.clear();
+      renderHeaderMeta();
+      updateTabCounts();
+      renderStories();
+    } catch (err) {
+      els.storyList.innerHTML = `<div class="empty-state">加载简报数据失败（${escapeHtml(err.message)}）。请先运行 <code>python scripts/build.py</code> 生成当日数据。</div>`;
+    }
+  }
+
+  async function init() {
+    initTheme();
+    applyFontScale();
+
+    try {
+      const idxResp = await fetch(`data/index.json?t=${Date.now()}`);
+      if (idxResp.ok) {
+        const idx = await idxResp.json();
+        state.dates = idx.dates || [];
+        els.dateSelect.innerHTML = state.dates
+          .map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`)
+          .join("");
+        await loadBriefing(idx.latest || state.dates[0] || null);
+      } else {
+        await loadBriefing(null);
+      }
+    } catch {
+      await loadBriefing(null);
+    }
+  }
+
+  // Event bindings
+  els.dateSelect.addEventListener("change", () => {
+    loadBriefing(els.dateSelect.value);
+  });
+
+  els.btnTheme.addEventListener("click", toggleTheme);
+
+  els.btnFont.addEventListener("click", () => {
+    state.fontStep = (state.fontStep + 1) % 3;
+    applyFontScale();
+  });
+
+  els.btnExpandAll.addEventListener("click", () => {
+    state.expandAll = !state.expandAll;
+    els.btnExpandAll.classList.toggle("active", state.expandAll);
+    renderStories();
+  });
+
+  els.btnSearch.addEventListener("click", () => {
+    const hidden = els.searchBar.classList.toggle("hidden");
+    els.btnSearch.classList.toggle("active", !hidden);
+    if (!hidden) {
+      els.searchInput.focus();
+    } else {
+      state.search = "";
+      els.searchInput.value = "";
+      renderStories();
+    }
+  });
+
+  els.searchInput.addEventListener("input", () => {
+    state.search = els.searchInput.value;
+    renderStories();
+  });
+
+  els.categoryTabs.addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab");
+    if (!btn) return;
+    state.category = btn.dataset.cat;
+    els.categoryTabs.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === btn));
+    renderStories();
+  });
+
+  els.importanceFilters.addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    state.minImportance = Number(chip.dataset.minImp);
+    els.importanceFilters.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+    renderStories();
+  });
+
+  els.regionFilters.addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    state.region = chip.dataset.region;
+    els.regionFilters.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+    renderStories();
+  });
+
+  els.hideRead.addEventListener("change", () => {
+    state.hideRead = els.hideRead.checked;
+    renderStories();
+  });
+
+  els.storyList.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    const article = e.target.closest(".story");
+    if (!article) return;
+    const key = article.dataset.key;
+
+    if (e.target.closest('[data-action="mark-read"]')) {
+      if (state.readIds.has(key)) state.readIds.delete(key);
+      else state.readIds.add(key);
+      saveReadIds();
+      renderStories();
+      return;
+    }
+
+    if (e.target.closest('[data-action="toggle"]')) {
+      const body = article.querySelector(".story-body");
+      const willOpen = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !willOpen);
+      if (willOpen) {
+        state.expandedIds.add(key);
+        if (!state.readIds.has(key)) {
+          state.readIds.add(key);
+          saveReadIds();
+          article.classList.add("read");
+        }
+      } else {
+        state.expandedIds.delete(key);
+      }
+    }
+  });
+
+  // Keyboard navigation
+  document.addEventListener("keydown", (e) => {
+    const inInput = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
+    if (e.key === "Escape" && !els.searchBar.classList.contains("hidden")) {
+      els.searchBar.classList.add("hidden");
+      els.btnSearch.classList.remove("active");
+      state.search = "";
+      els.searchInput.value = "";
+      renderStories();
+      return;
+    }
+    if (inInput) return;
+
+    if (e.key === "/") {
+      e.preventDefault();
+      els.searchBar.classList.remove("hidden");
+      els.btnSearch.classList.add("active");
+      els.searchInput.focus();
+      return;
+    }
+    if (e.key === "e") {
+      els.btnExpandAll.click();
+      return;
+    }
+    if (["1", "2", "3", "4", "5"].includes(e.key)) {
+      const idx = Number(e.key) - 1;
+      const tab = els.categoryTabs.querySelectorAll(".tab")[idx];
+      if (tab) tab.click();
+      return;
+    }
+
+    const cards = Array.from(els.storyList.querySelectorAll(".story"));
+    if (!cards.length) return;
+    if (e.key === "j" || e.key === "k") {
+      e.preventDefault();
+      cards.forEach((c) => c.classList.remove("focused"));
+      if (e.key === "j") state.focusedIndex = Math.min(state.focusedIndex + 1, cards.length - 1);
+      else state.focusedIndex = Math.max(state.focusedIndex - 1, 0);
+      const target = cards[state.focusedIndex];
+      target.classList.add("focused");
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (e.key === "Enter" && state.focusedIndex >= 0 && cards[state.focusedIndex]) {
+      const head = cards[state.focusedIndex].querySelector('[data-action="toggle"]');
+      if (head) head.click();
+    }
+  });
+
+  init();
+})();
