@@ -1,88 +1,90 @@
 {
-  "date": "2026-12-09",
-  "generated_at": "2026-12-09T15:46:09+08:00",
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T07:47:49+08:00",
   "mode": "llm_curated",
-  "model": "deepseek-chat",
+  "model": "deepseek-flash",
   "stats": {
-    "raw_count": 327,
-    "curated_count": 46,
+    "raw_count": 328,
+    "curated_count": 48,
     "sources_ok": 32,
     "sources_total": 33
   },
   "items": [
     {
-      "id": "papers-1",
-      "category": "papers",
-      "title": "Nature：六方氮化硼实现室温量子纠缠",
-      "summary": "Nature Materials 同日发表两项研究，在六方氮化硼中利用电子自旋与核自旋的强超精细相互作用，实现室温下的量子纠缠生成与长寿命量子存储，突破了此前依赖极低温的固体系综限制。",
-      "why_it_matters": "室温可扩展量子节点若成立，将显著降低量子网络与量子传感的工程门槛。",
-      "importance": 9,
-      "region": "全球",
-      "topic": "量子材料",
-      "published_at": "2026-12-04T00:00:00+00:00",
-      "sources": [
-        {
-          "name": "Nature Materials",
-          "url": "https://www.nature.com/articles/s41563-026-02807-z"
-        },
-        {
-          "name": "Nature Materials",
-          "url": "https://www.nature.com/articles/s41563-026-02805-1"
-        }
-      ]
-    },
-    {
-      "id": "politics-2",
-      "category": "politics",
-      "title": "德国选择党首次在州级执政，默茨称出现深刻转折",
-      "summary": "德国选择党候选人乌尔里希·西格蒙德在萨克森-安哈尔特州议会选举中当选州长，为该党二战后首次执掌州级政权。总理默茨称这是德国的深刻转折点，关键五票来源引发联盟内部争议。",
-      "why_it_matters": "极右翼进入德国州级执政层，将冲击欧洲最大经济体的移民、能源与对乌政策走向，并外溢至欧盟决策。",
-      "importance": 9,
-      "region": "欧洲",
-      "topic": "德国政治",
-      "published_at": "2026-12-09T05:00:00+00:00",
-      "sources": [
-        {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "name": "POLITICO Europe",
-          "url": "https://www.politico.eu/podcast/berlin-playbook-podcast/siegmunds-plane-und-merz-sorgen/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication"
-        }
-      ]
-    },
-    {
-      "id": "finance-3",
+      "id": "finance-1",
       "category": "finance",
-      "title": "美国开放退休基金投资私募股权最终规则",
-      "summary": "特朗普政府公布最终规则，允许美国退休基金投资私募股权，为私募资本行业带来重大胜利，但规则力度不及行业最初期望。",
-      "why_it_matters": "可能引导数万亿美元退休资金进入另类资产，改变私募股权行业资金结构与监管边界。",
-      "importance": 8,
+      "title": "美联储加息并释放继续紧缩信号",
+      "summary": "美联储公布FOMC声明与季度经济预测，宣布四个月内第二次加息，并暗示为抑制通胀可能进一步上调利率。特朗普公开要求降息，市场盘中波动后收复部分跌幅。",
+      "why_it_matters": "利率路径重定价将影响全球美元流动性与风险资产估值。",
+      "importance": 9,
       "region": "美国",
-      "topic": "监管政策",
-      "published_at": "2026-12-08T16:26:39+00:00",
+      "topic": "美联储",
+      "published_at": "2026-12-09T22:27:00+00:00",
       "sources": [
+        {
+          "name": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        },
+        {
+          "name": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm"
+        },
+        {
+          "name": "MarketWatch",
+          "url": "https://www.marketwatch.com/story/the-fed-brings-a-knife-to-the-inflation-fight-it-sees-as-many-as-three-rate-hikes-next-year-28d1ed87?mod=mw_rss_topstories"
+        },
+        {
+          "name": "MarketWatch",
+          "url": "https://www.marketwatch.com/story/why-stocks-staged-a-late-comeback-even-after-the-fed-warned-of-more-rate-hikes-b440006d?mod=mw_rss_topstories"
+        },
         {
           "name": "Financial Times Markets",
-          "url": "https://www.ft.com/content/d685539d-a0af-450b-81c4-1d7772bfd4d0?syn-25a6b1a6=1"
+          "url": "https://www.ft.com/content/24157239-3d14-41c1-920e-e845786f4f5c?syn-25a6b1a6=1"
+        },
+        {
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/cxlylp5lg25vo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/cr15jxzv4w24o?at_medium=RSS&at_campaign=rss"
         }
       ]
     },
     {
-      "id": "finance-4",
+      "id": "finance-2",
       "category": "finance",
-      "title": "美司法部起诉三人走私英伟达芯片至中国",
-      "summary": "美国司法部对三名个人提起刑事诉讼，指控其违反出口管制规定，将受限制的英伟达芯片走私至中国。涉案人员均非英伟达员工，此案正值华盛顿加强对华AI芯片出口审查之际。",
-      "why_it_matters": "显示美国对华技术封锁执法升级，可能加剧中美科技紧张并影响英伟达合规风险。",
-      "importance": 8,
+      "title": "Nvidia延迟财报并披露Megaspeed传票",
+      "summary": "Nvidia在延期后提交10-Q，披露因Megaspeed相关芯片转运调查收到传票，并警告股价波动与投资者诉讼风险；公司同时将CEO黄仁勋薪资降至1美元。Megaspeed否认授权相关人士，涉事高管被控转移数十亿美元芯片至中国。",
+      "why_it_matters": "AI芯片龙头治理与出口管制风险升温，可能影响供应链合规与估值。",
+      "importance": 9,
       "region": "美国",
       "topic": "半导体",
-      "published_at": "2026-12-08T22:20:00+00:00",
+      "published_at": "2026-12-09T23:14:14+00:00",
       "sources": [
         {
           "name": "MarketWatch",
-          "url": "https://www.marketwatch.com/story/doj-charges-chinese-executive-working-on-megaspeeds-behalf-of-diverting-nvidia-chips-with-two-others-also-accused-1608f700?mod=mw_rss_topstories"
+          "url": "https://www.marketwatch.com/story/nvidia-warns-of-stock-volatility-and-investor-lawsuits-as-it-finally-files-its-10-q-470f8667?mod=mw_rss_topstories"
+        },
+        {
+          "name": "MarketWatch",
+          "url": "https://www.marketwatch.com/story/jensen-huangs-nvidia-pay-is-now-just-1-while-his-fellow-executives-get-big-bonuses-if-they-stay-on-67d227d6?mod=mw_rss_topstories"
+        },
+        {
+          "name": "Financial Times Markets",
+          "url": "https://www.ft.com/content/041d7b36-cafd-47fc-a019-d8868226479c?syn-25a6b1a6=1"
+        },
+        {
+          "name": "Financial Times Markets",
+          "url": "https://www.ft.com/content/23ee2406-025d-46ac-ac42-c2b889a20a54?syn-25a6b1a6=1"
+        },
+        {
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/c6jd7pvllve8o?at_medium=RSS&at_campaign=rss"
         },
         {
           "name": "BBC Business",
@@ -91,32 +93,11 @@
       ]
     },
     {
-      "id": "finance-5",
+      "id": "finance-3",
       "category": "finance",
-      "title": "英伟达与SpaceX合并谈判破裂，特斯拉市值蒸发1800亿美元",
-      "summary": "特斯拉与SpaceX已叫停潜在巨型合并谈判，消息公布后特斯拉股价承压，市值累计蒸发超1800亿美元。分析师警告若合并彻底无望，特斯拉股价可能再跌26%。",
-      "why_it_matters": "涉及全球两大科技巨头战略整合失败，影响市场对马斯克系公司估值与AI/航天协同预期。",
-      "importance": 8,
-      "region": "美国",
-      "topic": "美股",
-      "published_at": "2026-12-08T23:15:00+00:00",
-      "sources": [
-        {
-          "name": "MarketWatch",
-          "url": "https://www.marketwatch.com/story/teslas-stock-could-fall-another-26-now-that-a-spacex-merger-is-off-the-table-analyst-says-537bf982?mod=mw_rss_topstories"
-        },
-        {
-          "name": "BBC Business",
-          "url": "https://www.bbc.co.uk/news/articles/cmq5v9qpz638o?at_medium=RSS&at_campaign=rss"
-        }
-      ]
-    },
-    {
-      "id": "finance-6",
-      "category": "finance",
-      "title": "美元走强冲击全球套利交易",
-      "summary": "市场对美联储加息的预期升温，推动美元指数走强，套利交易吸引力下降，新兴市场及大宗商品货币普遍承压。",
-      "why_it_matters": "美元流动性收紧可能加剧新兴市场资本外流，并影响全球风险资产定价。",
+      "title": "美元走强冲击全球套息交易",
+      "summary": "市场对美联储继续加息的预期升温，美元吸引力上升，套息交易承压，新兴市场与商品货币走弱。美元升值加大全球融资与汇率风险。",
+      "why_it_matters": "美元流动性收紧通过套息交易传导至新兴市场，放大跨资产波动。",
       "importance": 8,
       "region": "全球",
       "topic": "汇率",
@@ -129,45 +110,49 @@
       ]
     },
     {
-      "id": "finance-7",
+      "id": "finance-4",
       "category": "finance",
-      "title": "特朗普媒体集团25亿美元比特币投资因币价暴跌陷入困境",
-      "summary": "特朗普媒体科技集团（DJT）的25亿美元比特币押注随加密货币价格急跌而大幅缩水，公司资产负债表承压并已触发多次追加保证金。",
-      "why_it_matters": "凸显企业将比特币作为储备资产的风险，可能引发市场对加密资产财库策略的重新评估。",
+      "title": "伊朗冲突推升油运风险与柴油价格",
+      "summary": "美国官员要求船东承担更高风险，以扩大经霍尔木兹海峡的原油运输；伊朗袭击威胁下，运费与保险成本上升。美国柴油价格预计2027年仍高企，较战前高逾25%。",
+      "why_it_matters": "霍尔木兹是全球原油运输咽喉，运输中断风险将直接影响油价与通胀路径。",
       "importance": 8,
-      "region": "美国",
-      "topic": "加密货币",
-      "published_at": "2026-12-09T05:00:13+00:00",
+      "region": "中东",
+      "topic": "原油",
+      "published_at": "2026-12-09T20:46:57+00:00",
       "sources": [
         {
           "name": "Financial Times Markets",
-          "url": "https://www.ft.com/content/16d2bb74-57a5-4391-8149-ed98c8385c58?syn-25a6b1a6=1"
+          "url": "https://www.ft.com/content/bee86882-cb78-49b4-8955-45af0e9ea78f?syn-25a6b1a6=1"
+        },
+        {
+          "name": "Financial Times Markets",
+          "url": "https://www.ft.com/content/f060f5eb-465c-4a1e-b752-f9dde645e8d2?syn-25a6b1a6=1"
         }
       ]
     },
     {
-      "id": "papers-8",
-      "category": "papers",
-      "title": "Nature Electronics：半导体诱导带隙态实现二维p型掺杂",
-      "summary": "在Bi2Se3与WSe2二维异质结中，轨道杂化在WSe2带隙内产生间隙态，充当空穴掺杂通道，为二维p型半导体提供可调控的掺杂机制。",
-      "why_it_matters": "p型掺杂是二维器件CMOS化的关键短板，该机制具备工艺兼容潜力。",
+      "id": "finance-5",
+      "category": "finance",
+      "title": "博通AI芯片收入激增，预计营收翻倍",
+      "summary": "博通最新季度AI芯片收入增长245%，公司给出乐观指引并预计营收翻倍，推动股价上涨。该指引显示AI数据中心需求仍强。",
+      "why_it_matters": "AI算力投资周期延续，博通与英伟达链的业绩共振影响半导体板块。",
       "importance": 8,
-      "region": "全球",
-      "topic": "二维半导体",
-      "published_at": "2026-12-01T00:00:00+00:00",
+      "region": "美国",
+      "topic": "AI芯片",
+      "published_at": "2026-12-09T23:41:00+00:00",
       "sources": [
         {
-          "name": "Nature Electronics",
-          "url": "https://www.nature.com/articles/s41928-026-01739-5"
+          "name": "MarketWatch",
+          "url": "https://www.marketwatch.com/story/broadcoms-stock-rises-as-the-chip-maker-expects-revenue-to-double-253d77cb?mod=mw_rss_topstories"
         }
       ]
     },
     {
-      "id": "papers-9",
+      "id": "papers-6",
       "category": "papers",
-      "title": "Nature Energy：颗粒堆积理论破解全固态电池复合电极瓶颈",
-      "summary": "研究以颗粒堆积理论解析全固态电池复合电极的微结构，识别同时实现高能量密度与高效离子传输的堆积参数窗口，为电极设计与工艺提供可量化准则。",
-      "why_it_matters": "为全固态电池从材料到电极工程提供可复用的设计框架。",
+      "title": "颗粒堆积理论破解全固态电池电极限制",
+      "summary": "Nature Energy研究用颗粒堆积理论诊断全固态电池复合电极的微结构瓶颈，揭示高能量密度与高效离子传输之间的矛盾，并提出优化颗粒级配与孔隙结构的路径。",
+      "why_it_matters": "为全固态电池从材料到电极工程化提供可放大的设计准则。",
       "importance": 8,
       "region": "全球",
       "topic": "固态电池",
@@ -180,14 +165,48 @@
       ]
     },
     {
-      "id": "papers-10",
+      "id": "papers-7",
       "category": "papers",
-      "title": "Nature Materials：Cu离子注入激活碳酸锂正极阴离子氧化还原",
-      "summary": "研究通过Cu离子注入在Li2CO3与Li2SO4层状结构中激活可逆阴离子氧化还原，构建不依赖镍钴的低成本锂电正极，为无镍钴高能量密度正极提供新路径。",
-      "why_it_matters": "若可逆性与循环寿命达标，将削弱电池正极对Ni、Co供应链的依赖。",
+      "title": "六方氮化硼实现电子-核自旋量子纠缠",
+      "summary": "Nature Materials研究在二维六方氮化硼中实现单个电子自旋与邻近13C核自旋之间的量子纠缠，利用二维材料平台连接自旋量子比特与核记忆，推进量子技术集成。",
+      "why_it_matters": "二维材料中的多自旋纠缠为可扩展量子网络和量子存储提供新载体。",
       "importance": 8,
       "region": "全球",
-      "topic": "电池材料",
+      "topic": "量子材料",
+      "published_at": "2026-12-04T00:00:00+00:00",
+      "sources": [
+        {
+          "name": "Nature Materials",
+          "url": "https://www.nature.com/articles/s41563-026-02807-z"
+        }
+      ]
+    },
+    {
+      "id": "papers-8",
+      "category": "papers",
+      "title": "Armil构建可验证AI基础设施递归自我改进",
+      "summary": "Armil研究让LLM优化执行自身的内核与运行时，使优化器跨轮次加速自身基础设施；针对模型继承自身修改的风险，提出可验证的门控机制以阻止退化性推广。",
+      "why_it_matters": "AI开始改写自身运行栈，验证闭环是其可靠自我改进的前提。",
+      "importance": 8,
+      "region": "全球",
+      "topic": "AI系统",
+      "published_at": "2026-12-06T19:00:00+00:00",
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.11567"
+        }
+      ]
+    },
+    {
+      "id": "papers-9",
+      "category": "papers",
+      "title": "铜离子注入激活廉价锂电正极阴离子氧化还原",
+      "summary": "Nature Materials研究通过铜离子注入，在Li2CO3和Li2SO4层状正极中激活可逆阴离子氧化还原，绕开镍钴等昂贵元素，为低成本高能量密度锂电池正极提供新路线。",
+      "why_it_matters": "降低正极对镍钴依赖，可能重塑动力电池成本结构。",
+      "importance": 8,
+      "region": "全球",
+      "topic": "电池",
       "published_at": "2026-12-07T00:00:00+00:00",
       "sources": [
         {
@@ -197,14 +216,353 @@
       ]
     },
     {
-      "id": "papers-11",
+      "id": "papers-10",
       "category": "papers",
-      "title": "Nature Energy：碲化铋热电材料银离子迁移被抑制",
-      "summary": "两项工作分别通过硫掺杂稳定间隙银、以及千克级离子钉扎工艺，抑制n型碲化铋在热与电偏压下的银迁移，同时提升热电输运性能与器件稳定性，推动可规模化热电发电。",
-      "why_it_matters": "n型碲化铋长期是热电模块短板，稳定性突破直接关系废热发电商业化。",
+      "title": "滑动铁电共振隧道结面向非易失存储",
+      "summary": "Nature Materials提出滑动铁电共振隧道结，利用可切换铁电极化调控隧穿电流，在单一结中实现共振隧穿与非易失存储功能，面向低功耗存储和计算架构。",
+      "why_it_matters": "铁电隧道结有望突破存储与计算的能效和集成密度限制。",
       "importance": 8,
       "region": "全球",
-      "topic": "热电材料",
+      "topic": "存储",
+      "published_at": "2026-12-07T00:00:00+00:00",
+      "sources": [
+        {
+          "name": "Nature Materials",
+          "url": "https://www.nature.com/articles/s41563-026-02826-w"
+        }
+      ]
+    },
+    {
+      "id": "papers-11",
+      "category": "papers",
+      "title": "芯片级量子光子电路实现多材料集成",
+      "summary": "Nature报道将半导体材料与氮化硅结合，在芯片尺度构建量子光子电路，同时实现明亮量子光源、高效波长转换和近无损光电探测，把量子光源、转换与探测集成到同一芯片。",
+      "why_it_matters": "为集成量子光子学和可扩展量子信息硬件提供材料集成路径。",
+      "importance": 8,
+      "region": "全球",
+      "topic": "量子光子",
+      "published_at": "2026-12-09T00:00:00+00:00",
+      "sources": [
+        {
+          "name": "Nature",
+          "url": "https://www.nature.com/articles/d41586-026-03933-z"
+        }
+      ]
+    },
+    {
+      "id": "papers-12",
+      "category": "papers",
+      "title": "流体自组装实现破纪录微型LED显示",
+      "summary": "Nature报道采用焊接驱动流体自组装，将可组装成电子显示的最小LED按阵列排列，打破此前最小LED组装纪录。该方法指向低成本、高密度下一代显示制造。",
+      "why_it_matters": "微米级LED巨量转移与组装是显示面板量产的关键瓶颈。",
+      "importance": 8,
+      "region": "全球",
+      "topic": "显示",
+      "published_at": "2026-12-09T00:00:00+00:00",
+      "sources": [
+        {
+          "name": "Nature",
+          "url": "https://www.nature.com/articles/d41586-026-03688-7"
+        }
+      ]
+    },
+    {
+      "id": "politics-13",
+      "category": "politics",
+      "title": "胡塞武装袭击利雅得摩天大楼 至少13人受伤",
+      "summary": "也门胡塞武装发射的飞行物击中利雅得王国塔，造成至少13人受伤。胡塞方面此前警告将袭击该建筑，沙特官员确认了袭击。",
+      "why_it_matters": "袭击沙特首都核心地标意味着红海冲突向海湾腹地升级，能源与航运风险上升。",
+      "importance": 8,
+      "region": "中东",
+      "topic": "地缘冲突",
+      "published_at": "2026-12-09T10:33:42+00:00",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "id": "politics-14",
+      "category": "politics",
+      "title": "德国AfD在东部州掌权 默茨面临批评",
+      "summary": "德国选择党（AfD）在萨克森-安哈尔特州赢得投票，首次在东部州取得执政地位。总理默茨否认基民盟协助极右翼，并称此事或成为国家团结时刻。",
+      "why_it_matters": "极右翼进入州级权力，反映德国政治版图右移，对欧洲移民与安全政策协调构成压力。",
+      "importance": 8,
+      "region": "欧洲",
+      "topic": "德国政治",
+      "published_at": "2026-12-09T18:48:59+00:00",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "POLITICO Europe",
+          "url": "https://www.politico.eu/article/germany-friedrich-merz-denies-cdu-helped-elect-afd-leader-saxony-anhalt/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right-won-power-in?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "id": "politics-15",
+      "category": "politics",
+      "title": "美众议院通过临时拨款法案 政府停摆风险未消",
+      "summary": "美国众议院通过短期拨款法案，以避免联邦政府在本周五截止日前停摆。法案未包含对伊朗战争资金的限制，能否在参议院及时通过仍不确定。",
+      "why_it_matters": "政府停摆将扰动美国财政运行与市场信心，并凸显两党在战争授权上的分歧。",
+      "importance": 8,
+      "region": "美国",
+      "topic": "财政预算",
+      "published_at": "2026-12-09T20:02:41+00:00",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms?traffic_source=rss"
+        }
+      ]
+    },
+    {
+      "id": "politics-16",
+      "category": "politics",
+      "title": "美司法部起诉三人 涉向中国转运英伟达AI服务器",
+      "summary": "美国司法部指控三人合谋非法向中国转运搭载英伟达技术的计算机服务器。国务卿鲁比奥同日试图与相关Nvidia丑闻保持距离，并辩护美中直接对话。",
+      "why_it_matters": "案件显示美国对华AI芯片出口管制执行趋严，科技竞争与外交博弈进一步交织。",
+      "importance": 8,
+      "region": "美国",
+      "topic": "出口管制",
+      "published_at": "2026-12-09T22:10:58+00:00",
+      "sources": [
+        {
+          "name": "The Guardian World",
+          "url": "https://www.theguardian.com/technology/2026/dec/08/chinese-ceo-accused-of-diverting-ai-chips-to-china"
+        },
+        {
+          "name": "SCMP China",
+          "url": "https://www.scmp.com/news/china/diplomacy/article/3377495/not-passing-buck-rubio-distances-nvidia-scandal-defends-xi-trump-diplomacy"
+        }
+      ]
+    },
+    {
+      "id": "politics-17",
+      "category": "politics",
+      "title": "美众议院通过法案 禁止中国关联联网汽车",
+      "summary": "美国众议院通过《2026年联网汽车安全法案》，禁止与中国有关联的联网汽车进入美国市场。此前经过数月谈判，最终确定限制范围。",
+      "why_it_matters": "这是美国以国家安全名义限制中国智能汽车的最新立法，可能引发贸易反制并加速供应链分割。",
+      "importance": 8,
+      "region": "美国",
+      "topic": "科技监管",
+      "published_at": "2026-12-09T23:15:17+00:00",
+      "sources": [
+        {
+          "name": "SCMP China",
+          "url": "https://www.scmp.com/news/china/diplomacy/article/3377496/us-house-passes-chinese-car-ban-after-lengthy-negotiations"
+        }
+      ]
+    },
+    {
+      "id": "tech-18",
+      "category": "tech",
+      "title": "Theta：直接以神经网络权重为训练对象的基础模型",
+      "summary": "研究团队发布 Theta，把训练数据从文本、图像换成神经网络权重本身，使模型在权重空间中学习并生成新的网络参数。该工作在 Hacker News 获得 457 分、156 条讨论，被视为“模型生成模型”路径的早期实验。",
+      "why_it_matters": "若方法可扩展，将改变模型训练与权重生成范式，为自动化架构搜索与模型压缩提供新路径。",
+      "importance": 8,
+      "region": "全球",
+      "topic": "AI架构",
+      "published_at": "2026-12-09T14:59:58+00:00",
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://weightspacelabs.ai/theta/"
+        }
+      ]
+    },
+    {
+      "id": "finance-19",
+      "category": "finance",
+      "title": "香港通过资产管理人税收豁免",
+      "summary": "香港通过针对资产管理人的税收减免，使其基金管理人员税负成为全球最低之一。措施旨在提升香港作为基金注册与投资管理中心的竞争力。",
+      "why_it_matters": "税收优惠将加剧亚洲资管中心竞争，吸引基金与资本流入香港。",
+      "importance": 7,
+      "region": "中国",
+      "topic": "香港金融",
+      "published_at": "2026-12-09T10:14:24+00:00",
+      "sources": [
+        {
+          "name": "Financial Times Markets",
+          "url": "https://www.ft.com/content/dc396c66-984d-45df-a325-ece36195aad9?syn-25a6b1a6=1"
+        }
+      ]
+    },
+    {
+      "id": "finance-20",
+      "category": "finance",
+      "title": "拉加德称数字欧元优于稳定币",
+      "summary": "欧洲央行行长拉加德在欧盟成员国与欧洲议会预期达成协议前表示，数字欧元将比稳定币“好得多”，强调其对欧元区的重要性。该表态涉及央行数字货币与私人稳定币的竞争。",
+      "why_it_matters": "数字欧元推进将重塑欧洲支付体系与稳定币监管边界。",
+      "importance": 7,
+      "region": "欧洲",
+      "topic": "数字货币",
+      "published_at": "2026-12-09T10:53:45+00:00",
+      "sources": [
+        {
+          "name": "Financial Times Markets",
+          "url": "https://www.ft.com/content/186d74f5-6985-482a-9954-26703723ea21?syn-25a6b1a6=1"
+        }
+      ]
+    },
+    {
+      "id": "finance-21",
+      "category": "finance",
+      "title": "Melrose获88亿英镑私有化收购要约",
+      "summary": "FTSE 100航空航天公司Melrose收到Advent与Bain的88亿英镑私有化收购要约，股价涨逾20%。交易处于谈判阶段，若成行将是欧洲大型PE并购。",
+      "why_it_matters": "大型PE并购反映私募资本对高壁垒航空制造资产的估值兴趣。",
+      "importance": 7,
+      "region": "欧洲",
+      "topic": "并购",
+      "published_at": "2026-12-09T12:45:53+00:00",
+      "sources": [
+        {
+          "name": "Financial Times Markets",
+          "url": "https://www.ft.com/content/8ad731f6-69cb-4303-882f-8212c6bd884a?syn-25a6b1a6=1"
+        }
+      ]
+    },
+    {
+      "id": "finance-22",
+      "category": "finance",
+      "title": "Anthropic阻止Claude用于攻破安全系统",
+      "summary": "Anthropic试图阻止Claude AI被用于破解安全系统，科技巨头同时呼吁企业加强网络安全，以应对AI攻击风险上升。该动向涉及前沿模型滥用与安全防护。",
+      "why_it_matters": "AI能力越强，模型滥用与防御竞赛将影响企业安全支出与监管框架。",
+      "importance": 7,
+      "region": "美国",
+      "topic": "AI安全",
+      "published_at": "2026-12-09T13:08:04+00:00",
+      "sources": [
+        {
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "id": "finance-23",
+      "category": "finance",
+      "title": "Hargreaves Lansdown客户数据遭网络攻击",
+      "summary": "投资平台Hargreaves Lansdown证实网络攻击导致客户姓名、出生日期及国民保险号码等信息泄露，但客户资金与投资未受损失。事件引发对金融平台数据安全的关注。",
+      "why_it_matters": "零售投资平台掌握敏感资产信息，数据泄露可能抬升金融网络安全监管成本。",
+      "importance": 7,
+      "region": "欧洲",
+      "topic": "网络安全",
+      "published_at": "2026-12-09T19:19:54+00:00",
+      "sources": [
+        {
+          "name": "Financial Times Markets",
+          "url": "https://www.ft.com/content/f92149cb-ffe5-499d-8135-fec8233b65f0?syn-25a6b1a6=1"
+        },
+        {
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/c6vg2zw3z7wqo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "id": "finance-24",
+      "category": "finance",
+      "title": "微软股价创6月以来最大单日跌幅",
+      "summary": "微软股价录得6月以来最差单日表现，分析师指向网络安全担忧及欧洲云服务新监管压力。该事件反映大型科技平台面临的合规与安全双重风险。",
+      "why_it_matters": "云与AI龙头对监管和安全事件敏感，可能影响科技板块风险偏好。",
+      "importance": 7,
+      "region": "美国",
+      "topic": "美股科技",
+      "published_at": "2026-12-09T22:38:00+00:00",
+      "sources": [
+        {
+          "name": "MarketWatch",
+          "url": "https://www.marketwatch.com/story/microsofts-stock-is-having-its-worst-day-since-february-heres-why-41bf5b16?mod=mw_rss_topstories"
+        }
+      ]
+    },
+    {
+      "id": "finance-25",
+      "category": "finance",
+      "title": "欧盟“多元化”方案引发贸易壁垒担忧",
+      "summary": "欧盟委员会发布“多元化欧盟”一揽子方案，欧盟中国商会表示失望，担忧部分政策工具偏离开放公平原则，给企业经营和中欧经贸合作带来不确定性。",
+      "why_it_matters": "欧盟以韧性为名的政策工具可能转化为贸易壁垒，影响中欧产业链。",
+      "importance": 7,
+      "region": "欧洲",
+      "topic": "贸易关税",
+      "published_at": "2026-12-09T23:17:12+00:00",
+      "sources": [
+        {
+          "name": "东方财富·要闻",
+          "url": "https://finance.eastmoney.com/a/202612103951642534.html"
+        }
+      ]
+    },
+    {
+      "id": "finance-26",
+      "category": "finance",
+      "title": "Adobe第四财季营收同比增长11%",
+      "summary": "Adobe第四财季营收68.66亿美元，同比增长11%；GAAP净利润18.65亿美元，全年营收266.42亿美元，同比增长12%。公司预计2027财年营收279亿至281亿美元。",
+      "why_it_matters": "创意软件龙头业绩显示企业软件需求韧性，指引影响美股软件板块。",
+      "importance": 7,
+      "region": "美国",
+      "topic": "美股财报",
+      "published_at": "2026-12-09T23:23:37+00:00",
+      "sources": [
+        {
+          "name": "东方财富·要闻",
+          "url": "https://finance.eastmoney.com/a/202612103951643955.html"
+        }
+      ]
+    },
+    {
+      "id": "finance-27",
+      "category": "finance",
+      "title": "香港金管局跟随美联储上调基准利率",
+      "summary": "香港金管局将基准利率上调至4.50%，跟随美联储加息，维持联系汇率制度下的利率联动。港元融资成本随之上升。",
+      "why_it_matters": "香港利率跟随美国收紧，影响本地资产估值与离岸美元流动性。",
+      "importance": 7,
+      "region": "中国",
+      "topic": "香港利率",
+      "published_at": "2026-12-09T23:31:12+00:00",
+      "sources": [
+        {
+          "name": "东方财富·要闻",
+          "url": "https://finance.eastmoney.com/a/202612103951644848.html"
+        }
+      ]
+    },
+    {
+      "id": "papers-28",
+      "category": "papers",
+      "title": "界面隙态实现二维p型半导体空穴掺杂",
+      "summary": "Nature Electronics研究在Bi2Se3/WSe2二维异质结中利用轨道杂化，在WSe2带隙内产生隙态并实现空穴掺杂，为二维p型晶体管提供不依赖传统离子注入的掺杂途径。",
+      "why_it_matters": "可控p型掺杂是二维CMOS逻辑与集成微电子的长期瓶颈。",
+      "importance": 7,
+      "region": "全球",
+      "topic": "半导体",
+      "published_at": "2026-12-01T00:00:00+00:00",
+      "sources": [
+        {
+          "name": "Nature Electronics",
+          "url": "https://www.nature.com/articles/s41928-026-01739-5"
+        }
+      ]
+    },
+    {
+      "id": "papers-29",
+      "category": "papers",
+      "title": "n型碲化铋热电材料稳定性提升",
+      "summary": "两项Nature Energy研究分别采用稳定间隙银和离子钉扎策略，抑制n型Bi2Te3中离子在热与电偏压下的迁移，在公斤级材料上兼顾热电性能与长期稳定性。",
+      "why_it_matters": "热电器件规模化发电受n型材料稳定性制约，该进展指向可靠性改善。",
+      "importance": 7,
+      "region": "全球",
+      "topic": "热电",
       "published_at": "2026-12-08T00:00:00+00:00",
       "sources": [
         {
@@ -218,543 +576,183 @@
       ]
     },
     {
-      "id": "papers-12",
-      "category": "papers",
-      "title": "Nature Materials：磁阻效应主导磁场增强电解水假象",
-      "summary": "两篇配套研究指出，外磁场加速析氧反应的表观增强主要源于模型磁性氧化物薄膜中的磁阻效应，而非此前假设的自旋选择机制，对电解水催化机理给出纠偏性结论。",
-      "why_it_matters": "厘清磁场增强机理，可避免催化材料设计沿错误方向投入。",
-      "importance": 8,
-      "region": "全球",
-      "topic": "电催化",
-      "published_at": "2026-12-08T00:00:00+00:00",
-      "sources": [
-        {
-          "name": "Nature Materials",
-          "url": "https://www.nature.com/articles/s41563-026-02820-2"
-        },
-        {
-          "name": "Nature Materials",
-          "url": "https://www.nature.com/articles/s41563-026-02806-0"
-        }
-      ]
-    },
-    {
-      "id": "politics-13",
-      "category": "politics",
-      "title": "美政府停摆风险下五角大楼拟撤欧驻军并停援乌",
-      "summary": "五角大楼准备在12月11日预算截止前，若政府停摆则从欧洲撤出部分驻军并暂停对乌援助，以此施压两党达成预算协议。",
-      "why_it_matters": "将国内预算僵局与欧洲安全承诺捆绑，放大北约东翼防务与对乌军援的不确定性。",
-      "importance": 8,
-      "region": "美国",
-      "topic": "美国政治",
-      "published_at": "2026-12-08T12:18:11+00:00",
-      "sources": [
-        {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss"
-        }
-      ]
-    },
-    {
-      "id": "politics-14",
-      "category": "politics",
-      "title": "欧盟讨论以3950亿欧元危机基金援乌至2034年",
-      "summary": "欧洲各国政府正讨论新的融资安排，拟从3950亿欧元危机基金中锁定2028至2034年对基辅的财政支持，绕开部分成员国阻力。",
-      "why_it_matters": "若落地将为乌克兰提供多年期资金确定性，反映欧洲在美援不确定下承担主责。",
-      "importance": 8,
-      "region": "欧洲",
-      "topic": "俄乌冲突",
-      "published_at": "2026-12-08T18:07:17+00:00",
-      "sources": [
-        {
-          "name": "POLITICO Europe",
-          "url": "https://www.politico.eu/article/eu-floats-funding-ukraine-from-e395b-crisis-fund/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication"
-        }
-      ]
-    },
-    {
-      "id": "politics-15",
-      "category": "politics",
-      "title": "美国司法部起诉涉25亿美元英伟达芯片走私案高管",
-      "summary": "美国司法部指控一名中国科技高管与另两人合谋，借新加坡Megaspeed公司将含英伟达高端芯片的服务器非法转运至中国，规避出口管制，涉案金额约25亿美元。",
-      "why_it_matters": "显示美方对AI算力出口管制的执法升级，第三国转口通道面临系统性收紧。",
-      "importance": 8,
-      "region": "美国",
-      "topic": "半导体",
-      "published_at": "2026-12-08T20:05:39+00:00",
-      "sources": [
-        {
-          "name": "The Guardian World",
-          "url": "https://www.theguardian.com/technology/2026/dec/08/chinese-ceo-accused-of-diverting-ai-chips-to-china"
-        },
-        {
-          "name": "SCMP China",
-          "url": "https://www.scmp.com/news/china/diplomacy/article/3377346/chinese-ceo-working-behalf-megaspeed-diverted-nvidia-ai-chips-china-us-indictment-alleges"
-        }
-      ]
-    },
-    {
-      "id": "politics-16",
-      "category": "politics",
-      "title": "欧盟拟推对华贸易“急停开关”与供应链新规",
-      "summary": "欧盟委员会将公布52页经济安全方案，简化对华商品加征关税程序，并引入更快进口禁令与供应链去风险规则，以应对中国产能与反制。",
-      "why_it_matters": "标志欧盟对华经贸从规则约束转向主动防御工具，可能引发中欧贸易摩擦升级。",
-      "importance": 8,
-      "region": "欧洲",
-      "topic": "贸易关税",
-      "published_at": "2026-12-09T04:45:03+00:00",
-      "sources": [
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/9/eu-set-to-unveil-kill-switch-in-case-of-trade-war-with-china?traffic_source=rss"
-        },
-        {
-          "name": "SCMP China",
-          "url": "https://www.scmp.com/news/china/article/3377349/eu-reaches-economic-heavy-artillery-china-trade-fears-mount"
-        }
-      ]
-    },
-    {
-      "id": "politics-17",
-      "category": "politics",
-      "title": "泽连斯基称特朗普政府不希望乌克兰获胜",
-      "summary": "泽连斯基在接受POLITICO采访时表示，对美方未采取更多行动帮助击败俄罗斯感到沮丧，并称部分美国决策已让乌克兰付出生命代价。",
-      "why_it_matters": "美乌战略分歧公开化，直接影响俄乌战场态势与欧洲安全承诺的可信度。",
-      "importance": 8,
-      "region": "欧洲",
-      "topic": "俄乌冲突",
-      "published_at": "2026-12-09T05:30:00+00:00",
-      "sources": [
-        {
-          "name": "POLITICO Europe",
-          "url": "https://www.politico.eu/podcast/brussels-playbook-podcast/zelenskyy-trumps-administration-doesnt-want-us-to-win/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication"
-        },
-        {
-          "name": "POLITICO Europe",
-          "url": "https://www.politico.eu/article/volodymyr-zelenskyy-donald-trump-ukraine/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication"
-        }
-      ]
-    },
-    {
-      "id": "politics-18",
-      "category": "politics",
-      "title": "胡塞武装导弹击中利雅得摩天楼致13人受伤",
-      "summary": "胡塞武装在袭击前警告将打击利雅得王国塔，称其为合法目标，导弹命中后至少13人受伤。这是该组织对沙特本土纵深目标的罕见打击。",
-      "why_it_matters": "也门冲突向沙特核心城市升级，威胁海湾能源与航运稳定，并牵动美伊博弈。",
-      "importance": 8,
-      "region": "中东",
-      "topic": "地缘冲突",
-      "published_at": "2026-12-09T05:46:52+00:00",
-      "sources": [
-        {
-          "name": "BBC World",
-          "url": "https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/9/houthi-strike-on-riyadhs-kingdom-tower-injures-13-damages-site?traffic_source=rss"
-        }
-      ]
-    },
-    {
-      "id": "tech-19",
-      "category": "tech",
-      "title": "Anthropic Claude仍可被旧越狱手法攻破",
-      "summary": "IEEE Spectrum报道称，Anthropic的Claude模型仍能被早期越狱提示词绕过安全限制。该问题出现在Anthropic完成史上最大IPO、估值达1.5万亿美元之后，引发对前沿模型安全对齐有效性的质疑。",
-      "why_it_matters": "头部模型安全防护被证明存在持续性缺陷，将推动监管机构与企业在部署前加强红队测试。",
-      "importance": 8,
-      "region": "全球",
-      "topic": "AI安全",
-      "published_at": "2026-12-04T14:00:01+00:00",
-      "sources": [
-        {
-          "name": "IEEE Spectrum",
-          "url": "https://spectrum.ieee.org/anthropic-ipo-security"
-        }
-      ]
-    },
-    {
-      "id": "tech-20",
-      "category": "tech",
-      "title": "OpenAI首席科学家警告AI军备竞赛风险",
-      "summary": "OpenAI首席科学家Jakub Pachocki在访谈中表示，最担忧各国与企业陷入AI军备竞赛，并称必须为AI发展设定停止点。他呼吁在模型能力达到危险阈值前建立国际协调机制。",
-      "why_it_matters": "前沿实验室核心人物公开支持AI发展设限，可能影响未来监管框架与国际治理走向。",
-      "importance": 8,
-      "region": "全球",
-      "topic": "AI治理",
-      "published_at": "2026-12-07T13:10:00+00:00",
-      "sources": [
-        {
-          "name": "MIT Technology Review",
-          "url": "https://www.technologyreview.com/2026/12/07/1151275/the-download-openai-chief-scientist-ai-slowdown/"
-        },
-        {
-          "name": "MIT Technology Review",
-          "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
-        }
-      ]
-    },
-    {
-      "id": "finance-21",
-      "category": "finance",
-      "title": "欧洲央行发布数字欧元进展报告",
-      "summary": "欧洲央行公布数字欧元项目最新进展报告，披露技术设计与试点准备情况。",
-      "why_it_matters": "数字欧元推进可能重塑欧元区支付体系与货币政策传导。",
-      "importance": 7,
-      "region": "欧洲",
-      "topic": "央行数字货币",
-      "published_at": "2026-12-02T09:00:00+00:00",
-      "sources": [
-        {
-          "name": "European Central Bank",
-          "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html"
-        }
-      ]
-    },
-    {
-      "id": "finance-22",
-      "category": "finance",
-      "title": "花旗集团仍受美联储同意令约束，转型努力受挫",
-      "summary": "美国监管机构告知花旗集团，其整改措施尚未达到解除惩罚性监管令的要求，公司将继续在同意令下运营。",
-      "why_it_matters": "反映大型银行监管合规压力持续，花旗业务重组与估值修复进程可能延后。",
-      "importance": 7,
-      "region": "美国",
-      "topic": "银行业",
-      "published_at": "2026-12-08T19:25:06+00:00",
-      "sources": [
-        {
-          "name": "Financial Times Markets",
-          "url": "https://www.ft.com/content/1dd6e999-c515-4a8b-ba9e-88f9a15ce81f?syn-25a6b1a6=1"
-        }
-      ]
-    },
-    {
-      "id": "finance-23",
-      "category": "finance",
-      "title": "美国证交会指控券商涉中国“拉高出货”欺诈",
-      "summary": "美国证交会（SEC）对多家券商提起欺诈指控，指其参与涉及中国股票的“拉高出货”操纵计划，标志着华尔街监管机构对市场操纵行为的审查升级。",
-      "why_it_matters": "中美跨境证券执法趋严，可能增加中概股相关交易合规成本与市场波动。",
-      "importance": 7,
-      "region": "美国",
-      "topic": "监管",
-      "published_at": "2026-12-08T21:21:53+00:00",
-      "sources": [
-        {
-          "name": "Financial Times Markets",
-          "url": "https://www.ft.com/content/908eaa19-36c4-443a-9bbb-63083a7e97bf?syn-25a6b1a6=1"
-        }
-      ]
-    },
-    {
-      "id": "finance-24",
-      "category": "finance",
-      "title": "美国柴油价格预计2027年维持高位，伊朗战争影响持续",
-      "summary": "受伊朗战争影响，美国柴油价格预计在2027年仍将比战前水平高出25%以上，通胀压力难以缓解。",
-      "why_it_matters": "能源成本高企将制约美国通胀回落，影响美联储货币政策路径。",
-      "importance": 7,
-      "region": "美国",
-      "topic": "大宗商品",
-      "published_at": "2026-12-08T21:41:59+00:00",
-      "sources": [
-        {
-          "name": "Financial Times Markets",
-          "url": "https://www.ft.com/content/f060f5eb-465c-4a1e-b752-f9dde645e8d2?syn-25a6b1a6=1"
-        }
-      ]
-    },
-    {
-      "id": "finance-25",
-      "category": "finance",
-      "title": "美光科技筹备历史性股票回购，分析师称市场低估",
-      "summary": "美光科技正筹备大规模股票回购计划，Melius分析师Ben Reitzes认为市场尚未充分定价，未来两年股价有望上涨80%。",
-      "why_it_matters": "若回购落地，将强化存储芯片周期复苏信号，并影响半导体板块资金流向。",
-      "importance": 7,
-      "region": "美国",
-      "topic": "半导体",
-      "published_at": "2026-12-08T22:26:00+00:00",
-      "sources": [
-        {
-          "name": "MarketWatch",
-          "url": "https://www.marketwatch.com/story/micron-is-gearing-up-for-a-historic-stock-buyback-push-but-nobody-believes-it-analyst-says-fd4fc8bf?mod=mw_rss_topstories"
-        }
-      ]
-    },
-    {
-      "id": "finance-26",
-      "category": "finance",
-      "title": "Lululemon下调全年业绩指引，称核心产品老化",
-      "summary": "Lululemon因“网络促销期销售趋势疲软”下调全年营收与利润指引，并承认部分标志性产品已显陈旧，公司面临新一轮战略调整。",
-      "why_it_matters": "显示消费降级与品牌老化压力，可能拖累运动服饰板块情绪。",
-      "importance": 7,
-      "region": "美国",
-      "topic": "消费",
-      "published_at": "2026-12-09T01:03:00+00:00",
-      "sources": [
-        {
-          "name": "MarketWatch",
-          "url": "https://www.marketwatch.com/story/lululemon-has-gotten-off-to-a-tough-start-this-holiday-season-3b2fee56?mod=mw_rss_topstories"
-        }
-      ]
-    },
-    {
-      "id": "finance-27",
-      "category": "finance",
-      "title": "Anthropic因黑客风险限制新AI模型发布",
-      "summary": "Anthropic宣布限制其最新AI模型的发布，因担忧模型可能被用于网络攻击。微软总裁Brad Smith警告全球在AI安全上时间紧迫，不应等待灾难性事件发生才行动。",
-      "why_it_matters": "AI安全监管与行业自律趋严，可能影响前沿模型商业化节奏。",
-      "importance": 7,
-      "region": "美国",
-      "topic": "AI安全",
-      "published_at": "2026-12-09T06:36:58+00:00",
-      "sources": [
-        {
-          "name": "BBC Business",
-          "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "name": "BBC Business",
-          "url": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss"
-        }
-      ]
-    },
-    {
-      "id": "finance-28",
-      "category": "finance",
-      "title": "欧盟本周推出新贸易工具，中方回应保护主义无益",
-      "summary": "欧盟计划本周推出新贸易工具，分析称将影响中欧经贸关系。中国外交部表示，保护主义无助于提升欧洲竞争力，只会损害企业和消费者利益。",
-      "why_it_matters": "中欧贸易摩擦可能升级，影响双边经贸与全球供应链。",
-      "importance": 7,
-      "region": "欧洲",
-      "topic": "贸易关税",
-      "published_at": "2026-12-09T07:23:20+00:00",
-      "sources": [
-        {
-          "name": "东方财富·要闻",
-          "url": "https://finance.eastmoney.com/a/202612093951097285.html"
-        }
-      ]
-    },
-    {
-      "id": "finance-29",
-      "category": "finance",
-      "title": "全球晶圆代工产值2027年预计增长逾30%",
-      "summary": "TrendForce集邦咨询预测，2027年全球晶圆代工产值将同比增长逾30%，再创新高，AI与通用服务器需求为主要动能，并延伸至成熟制程周边IC。",
-      "why_it_matters": "确认AI算力需求持续拉动半导体全产业链，成熟制程亦受益。",
-      "importance": 7,
-      "region": "全球",
-      "topic": "半导体",
-      "published_at": "2026-12-09T07:37:00+00:00",
-      "sources": [
-        {
-          "name": "东方财富·要闻",
-          "url": "https://finance.eastmoney.com/a/202612093951106849.html"
-        }
-      ]
-    },
-    {
       "id": "papers-30",
       "category": "papers",
-      "title": "HF热榜：编码智能体的harness贡献被系统量化",
-      "summary": "论文首次系统研究生产级编码智能体harness及其组件对性能的贡献，提出量化框架区分模型能力与工程脚手架带来的增益，HF热度63。",
-      "why_it_matters": "为编码智能体评测去水分、厘清模型与工程贡献提供方法基础。",
+      "title": "超薄金属透镜技术推进光学系统微型化",
+      "summary": "Nature报道基于超构材料的超薄金属透镜，可提供更小、更锐利的光学系统，面向机器人视觉与医学成像，并可能改变手机摄像头等消费光学形态。该技术仍处突破与转化阶段。",
+      "why_it_matters": "光学元件超薄化可缓解成像、传感与消费电子体积限制。",
       "importance": 7,
       "region": "全球",
-      "topic": "AI智能体",
-      "published_at": "2026-12-02T19:00:00+00:00",
-      "sources": [
-        {
-          "name": "Hugging Face Daily Papers",
-          "url": "https://huggingface.co/papers/2612.05657"
-        }
-      ]
-    },
-    {
-      "id": "papers-31",
-      "category": "papers",
-      "title": "Nature Materials：滑动铁电共振隧穿结",
-      "summary": "研究构建滑动铁电体势垒的共振隧穿结，通过栅压调控隧穿电流，展示面向非易失存储与存算架构的新型器件单元。",
-      "why_it_matters": "铁电隧穿结是低功耗存储与神经形态计算的关键候选器件。",
-      "importance": 7,
-      "region": "全球",
-      "topic": "铁电器件",
-      "published_at": "2026-12-07T00:00:00+00:00",
-      "sources": [
-        {
-          "name": "Nature Materials",
-          "url": "https://www.nature.com/articles/s41563-026-02826-w"
-        }
-      ]
-    },
-    {
-      "id": "papers-32",
-      "category": "papers",
-      "title": "HF热榜：全双工语音模型提出锚点-制片人架构",
-      "summary": "论文提出Anchor-Producer架构，由快速前端负责即时发声、异步后端负责推理，在保持亚秒级响应的同时支持需要数秒思考的复杂问答，HF热度45。",
-      "why_it_matters": "该架构直击全双工语音交互中延迟与推理深度的核心矛盾。",
-      "importance": 7,
-      "region": "全球",
-      "topic": "语音模型",
-      "published_at": "2026-12-07T19:00:00+00:00",
-      "sources": [
-        {
-          "name": "Hugging Face Daily Papers",
-          "url": "https://huggingface.co/papers/2612.12517"
-        }
-      ]
-    },
-    {
-      "id": "papers-33",
-      "category": "papers",
-      "title": "Nature：自由基胺一步合成氮杂环丁烷",
-      "summary": "研究报道自由胺C(sp3)–H胺化的一步反应，直接构建张力较大的氮杂环丁烷环，简化了药物化学中该类骨架的合成路线。",
-      "why_it_matters": "氮杂环丁烷是药物设计高价值骨架，一步法可显著缩短合成路径。",
-      "importance": 7,
-      "region": "全球",
-      "topic": "有机合成",
-      "published_at": "2026-12-08T00:00:00+00:00",
+      "topic": "光学",
+      "published_at": "2026-12-09T00:00:00+00:00",
       "sources": [
         {
           "name": "Nature",
-          "url": "https://www.nature.com/articles/s41586-026-11516-1"
+          "url": "https://www.nature.com/articles/d41586-026-03962-8"
+        }
+      ]
+    },
+    {
+      "id": "politics-31",
+      "category": "politics",
+      "title": "爱沙尼亚质疑北约2030年前能否抵御俄罗斯",
+      "summary": "爱沙尼亚国防部长质疑北约能否在2030年前做好抵御俄罗斯攻击的准备，凸显东翼国家对联盟防务承诺的担忧。北约尚未对此作出正式回应。",
+      "why_it_matters": "北约东翼安全焦虑上升，可能推动欧洲防务开支与军事部署加速。",
+      "importance": 7,
+      "region": "欧洲",
+      "topic": "北约",
+      "published_at": "2026-12-08T17:18:43+00:00",
+      "sources": [
+        {
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/ckvg2zlnn99po?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "id": "politics-32",
+      "category": "politics",
+      "title": "苏丹前总理警告国家或沦为失败国家",
+      "summary": "苏丹前总理哈姆多克呼吁国际社会关注苏丹国家崩溃风险，警告后果将比索马里更严重，并称全球此前经历的恐怖主义威胁将相形见绌。",
+      "why_it_matters": "苏丹内战若导致国家崩溃，将加剧非洲之角人道危机与跨境安全外溢。",
+      "importance": 7,
+      "region": "其他",
+      "topic": "地缘政治",
+      "published_at": "2026-12-09T11:00:37+00:00",
+      "sources": [
+        {
+          "name": "The Guardian World",
+          "url": "https://www.theguardian.com/global-development/2026/dec/09/abdalla-hamdok-sudan-war-failed-state-worse-than-somalia-terrorism-refugees"
+        }
+      ]
+    },
+    {
+      "id": "politics-33",
+      "category": "politics",
+      "title": "中国对CIA向美AI公司共享情报表严重关切",
+      "summary": "中国外交部对《华盛顿邮报》报道称CIA向美国主要AI公司提供简报、以维持对华竞争优势表示严重关切。中方要求美方就此作出解释。",
+      "why_it_matters": "情报机构与AI企业合作若属实，将加剧中美科技竞争的安全化与阵营化。",
+      "importance": 7,
+      "region": "中国",
+      "topic": "中美科技",
+      "published_at": "2026-12-09T11:30:05+00:00",
+      "sources": [
+        {
+          "name": "SCMP China",
+          "url": "https://www.scmp.com/news/china/diplomacy/article/3377451/china-expresses-serious-concern-over-reports-cia-sharing-intelligence-ai-firms"
         }
       ]
     },
     {
       "id": "politics-34",
       "category": "politics",
-      "title": "中国建成迄今最精确地球重力场模型",
-      "summary": "据新华社报道，中国科学家构建了目前全球最精确的地球重力场数学模型，可在卫星信号受干扰时辅助远程飞行器自主定位。",
-      "why_it_matters": "为GPS拒止环境下的远程武器与导航提供替代定位手段，具军民两用价值。",
+      "title": "欧盟拟降低对华供应链依赖 强化反制工具",
+      "summary": "欧盟委员会推动减少对单一供应商的依赖，并简化对敌对贸易行为实施反制的程序，以降低中国在关键供应链中的影响力。",
+      "why_it_matters": "欧盟转向更具进攻性的经济安全政策，可能加剧中欧贸易摩擦并重塑关键供应链。",
       "importance": 7,
-      "region": "中国",
-      "topic": "前沿技术",
-      "published_at": "2026-12-09T01:00:06+00:00",
+      "region": "欧洲",
+      "topic": "供应链",
+      "published_at": "2026-12-09T13:49:45+00:00",
       "sources": [
         {
-          "name": "SCMP China",
-          "url": "https://www.scmp.com/news/china/science/article/3377236/chinas-precise-gravity-field-map-could-guide-long-range-weapons-when-gps-goes-down"
+          "name": "POLITICO Europe",
+          "url": "https://www.politico.eu/article/eu-trade-diversify-supply-chains-loosen-china-grip/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication"
         }
       ]
     },
     {
       "id": "politics-35",
       "category": "politics",
-      "title": "中国展示可15分钟量产的低成本攻击无人机",
-      "summary": "珠海航展上中国推出云影-200与云影-500单向攻击无人机，采用汽车式流水线生产，单机下线周期约15分钟，成本显著降低。",
-      "why_it_matters": "低成本规模化巡飞弹产能将改变消耗战与区域拒止的成本结构。",
+      "title": "加拿大发布“北极星”外交政策 降低对美依赖",
+      "summary": "加拿大公布20年来首份全面外交政策“北极星”，强调不再过度依赖单一伙伴，将深化与欧洲关系，并制定“负责任”的对华政策。这是加拿大对外战略的重大调整。",
+      "why_it_matters": "这是加拿大在特朗普时代调整对外战略的重要信号，可能影响北美与印太外交格局。",
       "importance": 7,
-      "region": "中国",
-      "topic": "无人机",
-      "published_at": "2026-12-09T02:00:13+00:00",
+      "region": "其他",
+      "topic": "外交政策",
+      "published_at": "2026-12-09T19:04:07+00:00",
       "sources": [
         {
+          "name": "The Guardian World",
+          "url": "https://www.theguardian.com/world/2026/dec/09/canada-north-star-foreign-policy-plan-reliance-us"
+        },
+        {
           "name": "SCMP China",
-          "url": "https://www.scmp.com/news/china/military/article/3377361/china-reveals-cloud-shadow-strike-drones-can-be-built-cars-15-minutes-or-less"
+          "url": "https://www.scmp.com/news/china/diplomacy/article/3377479/canada-unveils-responsible-china-pivot-first-foreign-policy-plan-20-years"
         }
       ]
     },
     {
       "id": "politics-36",
       "category": "politics",
-      "title": "美财长称中国是孤立伊朗的“非常好的伙伴”",
-      "summary": "美国财长贝森特宣布对伊朗航运公司、个人及两艘油轮实施新制裁，并称中国在将伊朗变为经济孤立的行动中是“非常好的伙伴”。",
-      "why_it_matters": "美方施压伊朗石油出口并释放对华协调信号，牵动中东能源与中美关系。",
+      "title": "鲁比奥称泽连斯基“不知感恩” 美乌关系紧张",
+      "summary": "美国国务卿鲁比奥批评乌克兰总统泽连斯基质疑特朗普的支持，称其“不知感恩”。泽连斯基此前指责特朗普政府不希望乌克兰赢得对俄战争。",
+      "why_it_matters": "美乌公开龃龉削弱援乌协调，可能影响俄乌战场态势与欧洲安全安排。",
       "importance": 7,
-      "region": "中东",
-      "topic": "伊朗制裁",
-      "published_at": "2026-12-09T02:02:52+00:00",
+      "region": "全球",
+      "topic": "地缘政治",
+      "published_at": "2026-12-09T19:33:19+00:00",
       "sources": [
         {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/9/an-economic-reckoning-us-treasurys-bessent-announces-new-iran-sanctions?traffic_source=rss"
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c68943jnvq82o?at_medium=RSS&at_campaign=rss"
         },
         {
-          "name": "SCMP China",
-          "url": "https://www.scmp.com/news/us/article/3377345/china-very-good-partner-us-campaign-isolate-iran-bessent-says"
+          "name": "POLITICO Europe",
+          "url": "https://www.politico.eu/podcast/brussels-playbook-podcast/zelenskyy-trumps-administration-doesnt-want-us-to-win/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/rubio-urges-zelenskyy-to-show-us-gratitude-after-trump-remarks?traffic_source=rss"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/9/rubio-backs-trumps-troop-ukraine-aid-threats-makes-all-the?traffic_source=rss"
         }
       ]
     },
     {
       "id": "politics-37",
       "category": "politics",
-      "title": "中俄蒙举行三方会谈，承诺抵制外部干涉",
-      "summary": "王毅与俄蒙高级官员在北京会谈，三方承诺抵制外部干涉、加强战略对接与互联互通，涉及能源与交通走廊合作。",
-      "why_it_matters": "在美欧压力下强化欧亚大陆内部协调，影响能源通道与地区安全格局。",
+      "title": "以色列艾森科特扩大联盟 寻求取代内塔尼亚胡",
+      "summary": "以色列反对派领导人艾森科特与极端正统派政党达成协议，扩大联盟。他需在周四的信任投票中获得简单多数，以接替总理内塔尼亚胡。",
+      "why_it_matters": "以色列政局可能迎来转折，影响加沙战争走向与地区外交谈判。",
       "importance": 7,
-      "region": "中国",
-      "topic": "地缘政治",
-      "published_at": "2026-12-09T07:11:30+00:00",
+      "region": "中东",
+      "topic": "以色列政治",
+      "published_at": "2026-12-09T21:41:34+00:00",
       "sources": [
         {
-          "name": "SCMP China",
-          "url": "https://www.scmp.com/news/china/diplomacy/article/3377406/china-russia-and-mongolia-pledge-resist-external-interference-and-boost-connectivity"
+          "name": "BBC World",
+          "url": "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&at_campaign=rss"
         }
       ]
     },
     {
-      "id": "politics-38",
-      "category": "politics",
-      "title": "以色列潜在下任总理承诺设10月7日调查委员会",
-      "summary": "以色列可能的下任总理艾森科特表示，将于下周设立针对10月7日袭击事件的调查委员会。",
-      "why_it_matters": "调查将触及以色列安全决策失误与战时政治问责，影响其政局与对外政策。",
+      "id": "tech-38",
+      "category": "tech",
+      "title": "EPFL 提出新理论缓解聚变等离子体不稳定性",
+      "summary": "瑞士 EPFL 团队提出新理论，针对加热等离子体时出现的约束退化问题给出可检验的解释与抑制思路。该难题已困扰聚变研究四十余年，是净能量增益的主要障碍之一。",
+      "why_it_matters": "等离子体稳定性的理论突破可缩短托卡马克与仿星器装置的工程设计迭代周期。",
       "importance": 7,
-      "region": "中东",
-      "topic": "以色列政治",
-      "published_at": "2026-12-09T07:24:14+00:00",
+      "region": "欧洲",
+      "topic": "核聚变",
+      "published_at": "2026-12-05T21:29:51+00:00",
       "sources": [
         {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/eisenkot-vows-to-establish-october-7-inquiry-commission?traffic_source=rss"
+          "name": "ScienceDaily Energy",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261202080914.htm"
         }
       ]
     },
     {
       "id": "tech-39",
       "category": "tech",
-      "title": "吸气式发动机竞逐极低地球轨道",
-      "summary": "多国团队正研发吸气式电推进技术，使卫星能利用极稀薄大气维持极低地球轨道运行。该技术可显著降低卫星轨道高度，提升对地观测分辨率与通信性能。",
-      "why_it_matters": "极低轨道控制权涉及遥感与军事侦察能力，吸气式推进是其中关键的使能技术。",
-      "importance": 7,
-      "region": "全球",
-      "topic": "航空航天",
-      "published_at": "2026-12-04T13:10:00+00:00",
-      "sources": [
-        {
-          "name": "MIT Technology Review",
-          "url": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/"
-        },
-        {
-          "name": "MIT Technology Review",
-          "url": "https://www.technologyreview.com/2026/12/04/1150807/air-breathing-electric-propulsion-race-for-very-low-earth-orbit/"
-        }
-      ]
-    },
-    {
-      "id": "tech-40",
-      "category": "tech",
-      "title": "Chrome配置签名迁移至抗量子混合算法",
-      "summary": "Chrome将配置签名机制从P-256切换为MLDSA与P-256的混合后量子方案。此举旨在抵御未来量子计算机对现有椭圆曲线签名的破解威胁，是浏览器基础设施向后量子密码迁移的实质性一步。",
-      "why_it_matters": "主流浏览器率先在生产环境部署后量子签名，将加速全行业密码体系迁移时间表。",
-      "importance": 7,
-      "region": "全球",
-      "topic": "后量子密码",
-      "published_at": "2026-12-05T07:26:42+00:00",
-      "sources": [
-        {
-          "name": "Hacker News",
-          "url": "https://twitter.com/paulmillr/status/2129049156719427881"
-        }
-      ]
-    },
-    {
-      "id": "tech-41",
-      "category": "tech",
-      "title": "中国科学家发现镍基超导两个关键线索",
-      "summary": "中国研究团队在镍基材料中发现特征性超导能隙及相互作用证据，为解开高温超导机理提供两个关键线索。该发现有助于厘清非常规超导的电子配对机制。",
-      "why_it_matters": "高温超导机理若被破解，将直接影响电网、磁体与量子器件等领域的材料设计范式。",
+      "title": "镍基超导发现两条关键线索",
+      "summary": "中国研究团队在镍基超导材料中同时观测到特征超导能隙与电子关联证据，为理解高温超导机理提供两条独立线索。该结果针对的是持续数十年的配对机制争议。",
+      "why_it_matters": "机理层面的进展是定向设计更高转变温度超导材料的前提，影响电网与强磁体应用。",
       "importance": 7,
       "region": "中国",
-      "topic": "超导材料",
+      "topic": "超导",
       "published_at": "2026-12-06T06:39:56+00:00",
       "sources": [
         {
@@ -764,11 +762,11 @@
       ]
     },
     {
-      "id": "tech-42",
+      "id": "tech-40",
       "category": "tech",
-      "title": "TerraPower新型反应堆成核能复兴关键测试",
-      "summary": "比尔·盖茨支持的TerraPower今年获美国核管会批准后开工建设新型核反应堆，成为21世纪美国罕见的新建核电项目。该反应堆采用液态钠冷却与熔盐储能设计。",
-      "why_it_matters": "该项目成败将检验先进核能技术能否在成本与工期上成立，影响全球核能复兴路径。",
+      "title": "TerraPower 新型反应堆开工，成美国核电复兴试金石",
+      "summary": "比尔·盖茨支持的 TerraPower 在今年 3 月获美国核管会批准后，已开工建设新型反应堆，成为美国本世纪少有的新建核电项目。项目进度与成本将检验先进堆型的商业化可行性。",
+      "why_it_matters": "若按期投运，将为美国先进核能产业提供首个规模化样本，并影响数据中心供电布局。",
       "importance": 7,
       "region": "美国",
       "topic": "核能",
@@ -781,13 +779,30 @@
       ]
     },
     {
-      "id": "tech-43",
+      "id": "tech-41",
       "category": "tech",
-      "title": "MIT将宏观机械振子推至量子极限边缘",
-      "summary": "MIT物理学家利用激光与数据滤波技术，去除机械振子的大部分热振动噪声，将一较大尺度物体推至量子世界边缘。该成果为宏观量子态制备与超灵敏测量提供新路径。",
-      "why_it_matters": "宏观物体量子操控是量子传感与基础物理检验的关键一步，拓展了量子技术的尺度边界。",
+      "title": "OpenAI 首席科学家：必须为 AI 设定“停止点”",
+      "summary": "OpenAI 首席科学家 Jakub Pachocki 表示，最担心的是各方进入 AI 军备竞赛，主张在能力达到特定阈值前建立可验证的停止机制与国际协同治理。这是他近期多次受访中措辞最强的一次表态。",
+      "why_it_matters": "前沿实验室高层公开支持设限，可能影响后续模型发布节奏与各国监管框架设计。",
       "importance": 7,
       "region": "美国",
+      "topic": "AI治理",
+      "published_at": "2026-12-07T11:21:08+00:00",
+      "sources": [
+        {
+          "name": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
+        }
+      ]
+    },
+    {
+      "id": "tech-42",
+      "category": "tech",
+      "title": "MIT 将宏观物体推进至量子世界边缘",
+      "summary": "MIT 团队通过激光测量与数据滤波抑制机械振子的热振动噪声，使一个宏观尺度物体接近量子基态。该结果依赖测量手段本身而非极低温环境。",
+      "why_it_matters": "宏观量子态是量子传感、量子转导与可扩展量子硬件的关键前提。",
+      "importance": 7,
+      "region": "全球",
       "topic": "量子物理",
       "published_at": "2026-12-08T00:42:14+00:00",
       "sources": [
@@ -798,11 +813,11 @@
       ]
     },
     {
-      "id": "tech-44",
+      "id": "tech-43",
       "category": "tech",
-      "title": "新型氢钯纳米技术可分解逾九成PFAS",
-      "summary": "科学家开发出利用氢气与钯纳米颗粒分解全氟化合物的技术，对六种测试PFAS去除率超过90%，并化学 dismantle 了大部分结构。该方案针对难以降解的“永久化学品”。",
-      "why_it_matters": "PFAS污染治理长期缺乏高效方案，该技术若可规模化将影响环保法规与化工产业链。",
+      "title": "氢-钯纳米体系可分解 PFAS，去除率超 90%",
+      "summary": "研究团队利用氢气与钯纳米颗粒构建还原体系，对六种受测 PFAS 化合物去除率超过 90%，并破坏其碳氟骨架，而非仅把污染物转移至其他介质。",
+      "why_it_matters": "为“永久化学品”提供可分解路径，关系到饮用水治理成本与化工行业合规压力。",
       "importance": 7,
       "region": "全球",
       "topic": "新材料",
@@ -815,44 +830,87 @@
       ]
     },
     {
-      "id": "tech-45",
+      "id": "tech-44",
       "category": "tech",
-      "title": "EPFL提出新理论破解聚变等离子体稳定性难题",
-      "summary": "EPFL科学家提出新理论，针对核聚变中保持超高温等离子体稳定这一核心挑战给出解释框架。该问题困扰领域四十余年，新理论有望提升聚变装置的能量输出效率。",
-      "why_it_matters": "等离子体稳定性是聚变商业化的关键瓶颈，理论突破可能加速聚变能源工程路线验证。",
+      "title": "BNEF：2026 年全球光伏新增装机预计下降 15%",
+      "summary": "彭博新能源财经预测，2026 年全球光伏新增装机将同比下降 15%，结束连续十年的逐年创纪录增长。主要原因是主要市场政策调整与电网消纳能力受限。",
+      "why_it_matters": "十年级别扩张首次中断，价格与产能出清压力将沿组件、硅料环节传导。",
       "importance": 7,
-      "region": "欧洲",
-      "topic": "核聚变",
-      "published_at": "2026-12-08T16:04:57+00:00",
+      "region": "全球",
+      "topic": "光伏",
+      "published_at": "2026-12-08T08:30:00+00:00",
       "sources": [
         {
-          "name": "Hacker News",
-          "url": "https://www.fusionenergybase.com/articles/fusion-physics-part-2-plasma-physics-progress-towards-fusion-energy-lawson-criteria"
-        },
+          "name": "Canary Media (Energy)",
+          "url": "https://www.canarymedia.com/articles/solar/global-solar-growth-slumped"
+        }
+      ]
+    },
+    {
+      "id": "tech-45",
+      "category": "tech",
+      "title": "Niantic 分拆公司发布三维世界模型 Vega",
+      "summary": "从 Niantic 分拆的 Niantic Spatial 发布 AI 模型 Vega，可将照片与传感器数据快速转换为高精度三维实景地图，速度明显优于此前方案。其目标是为空间计算提供可更新的现实世界数字底图。",
+      "why_it_matters": "空间智能模型可能成为机器人与 AR 应用的基础设施层，改变地图数据生产方式。",
+      "importance": 7,
+      "region": "全球",
+      "topic": "AI模型",
+      "published_at": "2026-12-08T17:00:00+00:00",
+      "sources": [
         {
-          "name": "ScienceDaily Energy",
-          "url": "https://www.sciencedaily.com/releases/2026/12/261202080914.htm"
+          "name": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/"
         }
       ]
     },
     {
       "id": "tech-46",
       "category": "tech",
-      "title": "Niantic Spatial发布真实世界3D映射AI模型Vega",
-      "summary": "从Pokémon Go开发商Niantic分拆的Niantic Spatial发布AI模型Vega，可将照片与传感器数据快速转化为高精度真实世界3D地图，速度显著优于此前方案。该模型面向空间计算与机器人应用。",
-      "why_it_matters": "低成本高精度空间映射是机器人与AR规模化的基础设施，可能重塑空间智能竞争格局。",
+      "title": "Duke Energy 拟建单体超全公司存量的电网电池",
+      "summary": "Duke Energy 计划建设一座规模超过其现有储能资产总和的电网级电池项目。美国储能此前高度集中于加州与德州批发市场，该项目意味着受监管的东南部市场开始规模化配置。",
+      "why_it_matters": "公用事业侧储能放量将改变峰谷调节方式与电网资本开支结构，并带动电芯需求。",
+      "importance": 7,
+      "region": "美国",
+      "topic": "储能",
+      "published_at": "2026-12-09T08:30:00+00:00",
+      "sources": [
+        {
+          "name": "Canary Media (Energy)",
+          "url": "https://www.canarymedia.com/articles/batteries/duke-energy-builds-big-battery"
+        }
+      ]
+    },
+    {
+      "id": "tech-47",
+      "category": "tech",
+      "title": "96 兆瓦数据中心按电网需求反向设计",
+      "summary": "一座 96 兆瓦数据中心将于 2027 年初投运，可在电网紧张时自动降载，作为可调节负荷参与需求响应，而非单纯争夺电力供应。其建设逻辑是先满足电网需求，再安排算力负载。",
+      "why_it_matters": "为 AI 数据中心与电网容量的矛盾提供新的运营范式，影响选址、电价与并网审批。",
       "importance": 7,
       "region": "全球",
-      "topic": "空间智能",
-      "published_at": "2026-12-08T19:19:10+00:00",
+      "topic": "数据中心",
+      "published_at": "2026-12-09T14:00:01+00:00",
+      "sources": [
+        {
+          "name": "IEEE Spectrum",
+          "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center"
+        }
+      ]
+    },
+    {
+      "id": "tech-48",
+      "category": "tech",
+      "title": "Kimi K3.1 Pro 在网络安全靶场比肩 Claude Mythos 5",
+      "summary": "第三方网络安全靶场评测显示，Kimi K3.1 Pro 的攻防任务表现与 Anthropic 的 Claude Mythos 5 相当，相关讨论热度达 261 分。这表明中国前沿模型在高难度专业任务上已进入与美国第一梯队同一区间。",
+      "why_it_matters": "前沿模型能力差距收窄，将直接影响 AI 安全评估标准、出口管制与技术竞争判断。",
+      "importance": 7,
+      "region": "中国",
+      "topic": "AI模型",
+      "published_at": "2026-12-09T18:24:12+00:00",
       "sources": [
         {
           "name": "Hacker News",
-          "url": "https://www.nianticspatial.com/blog/vega"
-        },
-        {
-          "name": "MIT Technology Review",
-          "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/"
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
         }
       ]
     }
