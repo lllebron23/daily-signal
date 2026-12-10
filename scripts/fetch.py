@@ -29,9 +29,16 @@ USER_AGENT = (
 
 TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
+NOISE_BLOCK_RE = re.compile(
+    r"<(script|style|noscript|svg|header|footer|nav|aside|form|iframe)[^>]*>.*?</\1>",
+    flags=re.IGNORECASE | re.DOTALL,
+)
+PARA_RE = re.compile(r"<p\b[^>]*>(.*?)</p>", flags=re.IGNORECASE | re.DOTALL)
+ARTICLE_RE = re.compile(r"<article\b[^>]*>(.*?)</article>", flags=re.IGNORECASE | re.DOTALL)
+MAIN_RE = re.compile(r"<main\b[^>]*>(.*?)</main>", flags=re.IGNORECASE | re.DOTALL)
 
 
-def clean_text(raw: str | None, max_len: int = 500) -> str:
+def clean_text(raw: str | None, max_len: int = 800) -> str:
     if not raw:
         return ""
     text = html.unescape(raw)
@@ -40,6 +47,63 @@ def clean_text(raw: str | None, max_len: int = 500) -> str:
     if len(text) > max_len:
         text = text[: max_len - 1].rstrip() + "…"
     return text
+
+
+def fetch_article_text(url: str, timeout: int = 12, max_chars: int = 2600) -> str:
+    """Best-effort full-text / abstract extractor for selected top stories (stdlib only)."""
+    if not url or not url.startswith("http"):
+        return ""
+    # Skip domains known to hard-block bots or serve pure paywall walls
+    lower = url.lower()
+    if any(d in lower for d in ("wsj.com", "ft.com", "economist.com", "marketwatch.com")):
+        return ""
+    try:
+        raw = http_get(url, timeout=timeout)
+        page = raw.decode("utf-8", errors="replace")
+        page = NOISE_BLOCK_RE.sub(" ", page)
+
+        # Prefer <article> or <main> container when present
+        scope = page
+        m_art = ARTICLE_RE.search(page)
+        if m_art and len(m_art.group(1)) > 300:
+            scope = m_art.group(1)
+        else:
+            m_main = MAIN_RE.search(page)
+            if m_main and len(m_main.group(1)) > 300:
+                scope = m_main.group(1)
+
+        paras: list[str] = []
+        total = 0
+        for p_html in PARA_RE.findall(scope):
+            p = clean_text(p_html, max_len=900)
+            # Filter out tiny boilerplate lines (cookie notices, copyright, share prompts)
+            if len(p) < 35:
+                continue
+            p_low = p.lower()
+            if any(
+                junk in p_low
+                for junk in (
+                    "cookie",
+                    "subscribe",
+                    "sign up for",
+                    "all rights reserved",
+                    "javascript is disabled",
+                    "privacy policy",
+                    "terms of service",
+                )
+            ):
+                continue
+            paras.append(p)
+            total += len(p) + 1
+            if total >= max_chars:
+                break
+
+        joined = "\n".join(paras)
+        if len(joined) > max_chars:
+            joined = joined[: max_chars - 1].rstrip() + "…"
+        return joined
+    except Exception:
+        return ""
 
 
 def http_get(url: str, timeout: int = 15) -> bytes:
@@ -129,7 +193,7 @@ def parse_rss_or_atom(raw_bytes: bytes, source: dict[str, Any], limit: int) -> l
                     rel = child.attrib.get("rel", "alternate")
                     if href and (rel == "alternate" or not link):
                         link = href
-            summary = clean_text(child_text(entry, "summary", "content"), 480)
+            summary = clean_text(child_text(entry, "summary", "content"), 1200)
             pub_raw = child_text(entry, "published", "updated")
             pub_dt = parse_datetime(pub_raw)
             if title and link:
@@ -163,7 +227,7 @@ def parse_rss_or_atom(raw_bytes: bytes, source: dict[str, Any], limit: int) -> l
                     if k.lower().endswith("about") and v.startswith("http"):
                         link = v
                         break
-            snippet = clean_text(child_text(item, "description", "encoded", "summary"), 480)
+            snippet = clean_text(child_text(item, "description", "encoded", "summary"), 1000)
             pub_raw = child_text(item, "pubdate", "date", "published", "updated")
             pub_dt = parse_datetime(pub_raw)
             if title and link:
@@ -274,7 +338,7 @@ def fetch_hf_papers(source: dict[str, Any], timeout: int, limit: int) -> list[di
         paper = entry.get("paper") or {}
         paper_id = paper.get("id") or ""
         title = clean_text(entry.get("title") or paper.get("title"), 240)
-        summary = clean_text(entry.get("summary") or paper.get("summary") or paper.get("ai_summary"), 520)
+        summary = clean_text(entry.get("summary") or paper.get("summary") or paper.get("ai_summary"), 1200)
         upvotes = _upvotes(entry)
         pub_dt = parse_datetime(entry.get("publishedAt") or paper.get("publishedAt"))
         url = f"https://huggingface.co/papers/{paper_id}" if paper_id else "https://huggingface.co/papers"
@@ -302,7 +366,7 @@ def fetch_eastmoney(source: dict[str, Any], timeout: int, limit: int) -> list[di
     items: list[dict[str, Any]] = []
     for entry in raw_items[:limit]:
         title = clean_text(entry.get("title") or "", 200)
-        summary = clean_text(entry.get("summary") or "", 480)
+        summary = clean_text(entry.get("summary") or "", 1000)
         if not title and summary:
             title = summary[:100]
         if not title:

@@ -107,8 +107,13 @@
       if (q) {
         const hay = [
           item.title,
+          item.lead,
           item.summary,
+          ...(item.article || []),
+          ...(item.key_points || []),
+          item.ai_commentary,
           item.why_it_matters,
+          ...(item.impacts || []).map((im) => `${im.target} ${im.direction} ${im.detail}`),
           item.topic,
           item.region,
           ...(item.sources || []).map((s) => s.name),
@@ -136,6 +141,13 @@
     }
   }
 
+  function impactClass(dir) {
+    if (dir === "利好") return "dir-pos";
+    if (dir === "利空") return "dir-neg";
+    if (dir === "长期重塑") return "dir-shift";
+    return "dir-neutral";
+  }
+
   function renderStories() {
     const items = getFilteredItems();
     state.focusedIndex = -1;
@@ -153,6 +165,8 @@
         const imp = Math.min(Math.max(Number(item.importance || 7), 7), 10);
         const relTime = formatRelativeTime(item.published_at);
         const showCat = state.category === "top" ? `<span class="meta-cat">${escapeHtml(CAT_LABELS[item.category] || item.category)}</span>` : "";
+        const sourceCount = (item.sources || []).length;
+        const leadText = item.lead || item.summary || "";
 
         const sourcesHtml = (item.sources || [])
           .map(
@@ -161,8 +175,58 @@
           )
           .join("");
 
+        // Deep article paragraphs (fallback cleanly to summary for older archive dates)
+        const paras = Array.isArray(item.article) && item.article.length
+          ? item.article
+          : item.summary
+          ? [item.summary]
+          : [];
+        const articleHtml = paras
+          .map((p) => `<p class="story-para">${escapeHtml(p)}</p>`)
+          .join("");
+
+        // Key points list
+        const kps = Array.isArray(item.key_points) ? item.key_points.filter(Boolean) : [];
+        const keyPointsHtml = kps.length
+          ? `<div class="story-block">
+               <div class="block-label">核心要点</div>
+               <ul class="key-points">${kps.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}</ul>
+             </div>`
+          : "";
+
+        // AI deep commentary
+        const commentary = item.ai_commentary || item.why_it_matters || "";
+        const commentaryHtml = commentary
+          ? `<div class="story-commentary">
+               <div class="block-label accent">AI 深度点评</div>
+               <p>${escapeHtml(commentary)}</p>
+             </div>`
+          : "";
+
+        // Structured impact analysis
+        const impacts = Array.isArray(item.impacts) ? item.impacts : [];
+        const impactsHtml = impacts.length
+          ? `<div class="story-block">
+               <div class="block-label">影响传导 · 会影响什么</div>
+               <div class="impact-list">
+                 ${impacts
+                   .map(
+                     (im) => `
+                   <div class="impact-item">
+                     <div class="impact-head">
+                       <span class="impact-target">${escapeHtml(im.target)}</span>
+                       <span class="impact-dir ${impactClass(im.direction)}">${escapeHtml(im.direction)}</span>
+                     </div>
+                     <p class="impact-detail">${escapeHtml(im.detail)}</p>
+                   </div>`
+                   )
+                   .join("")}
+               </div>
+             </div>`
+          : "";
+
         return `
-          <article class="story ${isRead ? "read" : ""}" data-key="${escapeHtml(key)}" data-idx="${idx}">
+          <article class="story ${isRead ? "read" : ""} ${isExpanded ? "expanded" : ""}" data-key="${escapeHtml(key)}" data-idx="${idx}">
             <div class="story-head" data-action="toggle">
               <div class="story-main">
                 <div class="story-meta">
@@ -170,20 +234,23 @@
                   <span class="meta-topic">${escapeHtml(item.topic || "")}</span>
                   <span class="meta-region">${escapeHtml(item.region || "")}</span>
                   ${showCat}
+                  ${sourceCount > 1 ? `<span class="meta-time">${sourceCount}个信源</span>` : ""}
                   ${relTime ? `<span class="meta-time">${escapeHtml(relTime)}</span>` : ""}
                 </div>
                 <h2 class="story-title">${escapeHtml(item.title)}</h2>
+                ${leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
               </div>
               <button class="read-btn" data-action="mark-read" title="${isRead ? "标记为未读" : "标记为已读"}" aria-label="切换已读">✓</button>
             </div>
             <div class="story-body ${isExpanded ? "" : "hidden"}">
-              <p class="story-summary">${escapeHtml(item.summary)}</p>
-              ${
-                item.why_it_matters
-                  ? `<div class="story-why"><strong>为何重要：</strong>${escapeHtml(item.why_it_matters)}</div>`
-                  : ""
-              }
-              <div class="story-sources">${sourcesHtml}</div>
+              <div class="story-article">${articleHtml}</div>
+              ${keyPointsHtml}
+              ${commentaryHtml}
+              ${impactsHtml}
+              <div class="story-sources-wrap">
+                <span class="sources-label">原文信源</span>
+                <div class="story-sources">${sourcesHtml}</div>
+              </div>
             </div>
           </article>
         `;
@@ -329,6 +396,7 @@
       const body = article.querySelector(".story-body");
       const willOpen = body.classList.contains("hidden");
       body.classList.toggle("hidden", !willOpen);
+      article.classList.toggle("expanded", willOpen);
       if (willOpen) {
         state.expandedIds.add(key);
         if (!state.readIds.has(key)) {
