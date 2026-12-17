@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#122841" />
+  <link rel="icon" href="assets/icon-192.png" />
   <title>要闻简报 · Daily Signal</title>
   <link rel="stylesheet" href="assets/style.css" />
   <script defer src="https://cloud.umami.is/script.js" data-website-id="1fae5a98-2936-430c-8769-531b8aa131f6" data-domains="lllebron23.github.io"></script>
@@ -59,10 +62,6 @@
         <button class="chip" data-region="全球">全球</button>
       </div>
 
-      <label class="toggle-read">
-        <input type="checkbox" id="hide-read" />
-        <span>隐藏已读</span>
-      </label>
     </section>
 
     <section id="story-list" class="story-list" aria-live="polite"></section>
@@ -75,6 +74,6 @@
     </div>
   </footer>
 
-  <script src="assets/app.js"></script>
+  <script src="assets/app.js?v=3"></script>
 </body>
 </html>

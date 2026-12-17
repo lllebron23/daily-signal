@@ -13,11 +13,9 @@
     category: "top",
     minImportance: 7,
     region: "all",
-    hideRead: false,
     search: "",
     expandAll: false,
     expandedIds: new Set(),
-    readIds: new Set(JSON.parse(localStorage.getItem("ds_read_ids") || "[]")),
     focusedIndex: -1,
     fontStep: Number(localStorage.getItem("ds_font_step") || "1"),
   };
@@ -35,7 +33,6 @@
     previewBanner: document.getElementById("preview-banner"),
     importanceFilters: document.getElementById("importance-filters"),
     regionFilters: document.getElementById("region-filters"),
-    hideRead: document.getElementById("hide-read"),
     storyList: document.getElementById("story-list"),
     footerStats: document.getElementById("footer-stats"),
   };
@@ -61,15 +58,9 @@
     localStorage.setItem("ds_font_step", String(state.fontStep % scales.length));
   }
 
-  function saveReadIds() {
-    const trimmed = Array.from(state.readIds).slice(-600);
-    state.readIds = new Set(trimmed);
-    localStorage.setItem("ds_read_ids", JSON.stringify(trimmed));
-  }
-
   function itemKey(item) {
     const firstUrl = item.sources && item.sources[0] ? item.sources[0].url : item.id;
-    return `${state.currentDate || "latest"}::${firstUrl}`;
+    return `${item.archiveDate || state.currentDate || "latest"}::${firstUrl}`;
   }
 
   function escapeHtml(str) {
@@ -103,7 +94,6 @@
         const r = item.region || "";
         if (!r.includes(state.region)) return false;
       }
-      if (state.hideRead && state.readIds.has(itemKey(item))) return false;
       if (q) {
         const hay = [
           item.title,
@@ -160,7 +150,6 @@
     els.storyList.innerHTML = items
       .map((item, idx) => {
         const key = itemKey(item);
-        const isRead = state.readIds.has(key);
         const isExpanded = state.expandAll || state.expandedIds.has(key);
         const imp = Math.min(Math.max(Number(item.importance || 7), 7), 10);
         const relTime = formatRelativeTime(item.published_at);
@@ -226,10 +215,11 @@
           : "";
 
         return `
-          <article class="story ${isRead ? "read" : ""} ${isExpanded ? "expanded" : ""}" data-key="${escapeHtml(key)}" data-idx="${idx}">
+          <article class="story ${isExpanded ? "expanded" : ""}" data-key="${escapeHtml(key)}" data-idx="${idx}">
             <div class="story-head" data-action="toggle">
               <div class="story-main">
                 <div class="story-meta">
+                  ${item.archiveDate ? `<strong>${escapeHtml(item.archiveDate.slice(5))}</strong>` : ""}
                   <span class="badge-imp imp-${imp}">重要度 ${imp}</span>
                   <span class="meta-topic">${escapeHtml(item.topic || "")}</span>
                   <span class="meta-region">${escapeHtml(item.region || "")}</span>
@@ -240,7 +230,6 @@
                 <h2 class="story-title">${escapeHtml(item.title)}</h2>
                 ${leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
               </div>
-              <button class="read-btn" data-action="mark-read" title="${isRead ? "标记为未读" : "标记为已读"}" aria-label="切换已读">✓</button>
             </div>
             <div class="story-body ${isExpanded ? "" : "hidden"}">
               <div class="story-article">${articleHtml}</div>
@@ -268,6 +257,10 @@
     const modeLabel = d.mode === "llm_curated" ? `AI 精筛 (${d.model})` : "原始抓取预览模式（未启用 AI）";
     els.footerStats.textContent = `${modeLabel} · 原始 ${stats.raw_count || 0} 条 → 精选 ${stats.curated_count || 0} 条 · 活跃信源 ${stats.sources_ok || 0}/${stats.sources_total || 0}`;
 
+    if (d.period) {
+      els.updatedMeta.textContent = d.period;
+      els.footerStats.textContent = d.period + " · 去重后 " + d.items.length + " 条";
+    }
     if (d.mode !== "llm_curated") {
       els.previewBanner.classList.remove("hidden");
       els.previewBanner.innerHTML =
@@ -277,19 +270,59 @@
     }
   }
 
+  let requestId = 0;
+
+  async function fetchIssue(date) {
+    const resp = await fetch(`data/${date || "latest"}.json?t=${Date.now()}`);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const issue = await resp.json();
+    if (!Array.isArray(issue.items)) throw new Error("简报格式异常");
+    return issue;
+  }
+
+  async function recentIssues() {
+    const dates = state.dates.slice(0, 3);
+    const results = await Promise.allSettled(dates.map(fetchIssue));
+    const issues = results.filter(r => r.status === "fulfilled").map(r => r.value);
+    if (!issues.length) return fetchIssue(null);
+    const seen = new Set();
+    const items = [];
+    for (const issue of issues) {
+      for (const item of issue.items) {
+        const key = item.sources?.[0]?.url || item.title;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        items.push({ ...item, archiveDate: issue.date });
+      }
+    }
+    const missing = dates.filter((_, i) => results[i].status === "rejected");
+    return { ...issues[0], items, missing,
+      period: issues.map(i => i.date.slice(5)).join(" · ") };
+  }
+
   async function loadBriefing(dateStr) {
+    const id = ++requestId;
     state.currentDate = dateStr;
-    const url = dateStr ? `data/${dateStr}.json?t=${Date.now()}` : `data/latest.json?t=${Date.now()}`;
+    state.data = null;
+    els.storyList.textContent = "正在加载简报…";
+    els.updatedMeta.textContent = "";
+    els.previewBanner.classList.add("hidden");
     try {
-      const resp = await fetch(url);
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      state.data = await resp.json();
+      const data = await (dateStr === "recent" ? recentIssues() : fetchIssue(dateStr));
+      if (id !== requestId) return;
+      state.data = data;
       state.expandedIds.clear();
       renderHeaderMeta();
+      if (data.missing?.length) {
+        els.previewBanner.textContent = data.missing.join("、") + " 暂时加载失败，请刷新重试。";
+        els.previewBanner.classList.remove("hidden");
+      }
       updateTabCounts();
       renderStories();
     } catch (err) {
-      els.storyList.innerHTML = `<div class="empty-state">加载简报数据失败（${escapeHtml(err.message)}）。请先运行 <code>python scripts/build.py</code> 生成当日数据。</div>`;
+      if (id !== requestId) return;
+      updateTabCounts();
+      els.storyList.innerHTML = `<div class="empty-state">加载简报数据失败（${escapeHtml(err.message)}）。请刷新重试。</div>`;
     }
   }
 
@@ -302,10 +335,10 @@
       if (idxResp.ok) {
         const idx = await idxResp.json();
         state.dates = idx.dates || [];
-        els.dateSelect.innerHTML = state.dates
+        els.dateSelect.innerHTML = '<option value="recent">近三期热点</option>' + state.dates
           .map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`)
           .join("");
-        await loadBriefing(idx.latest || state.dates[0] || null);
+        await loadBriefing(state.dates.length ? "recent" : null);
       } else {
         await loadBriefing(null);
       }
@@ -373,24 +406,11 @@
     renderStories();
   });
 
-  els.hideRead.addEventListener("change", () => {
-    state.hideRead = els.hideRead.checked;
-    renderStories();
-  });
-
   els.storyList.addEventListener("click", (e) => {
     if (e.target.closest("a")) return;
     const article = e.target.closest(".story");
     if (!article) return;
     const key = article.dataset.key;
-
-    if (e.target.closest('[data-action="mark-read"]')) {
-      if (state.readIds.has(key)) state.readIds.delete(key);
-      else state.readIds.add(key);
-      saveReadIds();
-      renderStories();
-      return;
-    }
 
     if (e.target.closest('[data-action="toggle"]')) {
       const body = article.querySelector(".story-body");
@@ -399,11 +419,6 @@
       article.classList.toggle("expanded", willOpen);
       if (willOpen) {
         state.expandedIds.add(key);
-        if (!state.readIds.has(key)) {
-          state.readIds.add(key);
-          saveReadIds();
-          article.classList.add("read");
-        }
       } else {
         state.expandedIds.delete(key);
       }
